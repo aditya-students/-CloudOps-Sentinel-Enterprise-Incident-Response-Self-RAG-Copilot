@@ -6,7 +6,7 @@ The project also demonstrates **LangGraph SQLite persistence memory** so follow-
 
 ## 🏗️ Architecture
 
-![CloudOps Sentinel Architecture](CloudOps%20Sentinel%20Architecture.png)
+!(CloudOps%20Sentinel%20Architecture.png)
 
 ## Tech stack
 
