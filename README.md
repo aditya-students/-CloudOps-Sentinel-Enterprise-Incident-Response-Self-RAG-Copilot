@@ -4,6 +4,14 @@ A production-style **Self-RAG** demo for cloud operations and incident response.
 
 The project also demonstrates **LangGraph SQLite persistence memory** so follow-up questions can reuse the same incident context through a stable `thread_id`.
 
+## 📸 Project Screenshots
+
+### Image 1
+![Image 1](./image1.png)
+
+### Image 2
+![Image 2](./image2.png)
+
 ## 🏗️ Architecture
 
 ![CloudOps Sentinel Architecture](./CloudOps%20Sentinel%20Architecture%20Flowchart.png)
