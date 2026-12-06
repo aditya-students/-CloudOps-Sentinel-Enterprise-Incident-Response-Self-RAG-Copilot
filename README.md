@@ -4,35 +4,9 @@ A production-style **Self-RAG** demo for cloud operations and incident response.
 
 The project also demonstrates **LangGraph SQLite persistence memory** so follow-up questions can reuse the same incident context through a stable `thread_id`.
 
-## Architecture
+## 🏗️ Architecture
 
-```text
-User Incident / Follow-up
-        ↓
-LangGraph SQLite Memory
-        ↓
-Contextualize Follow-up
-        ↓
-Decide Retrieval
-        ↓
-Private Pinecone Knowledge Base
-        ↓
-Grade Retrieved Documents
-   ┌────┴───────────────┐
-Relevant             Weak / Missing
-   ↓                      ↓
-Generate              Rewrite Query
-   ↓                      ↓
-IsSUP              Retry Private KB
-   ↓                      ↓
-Revise if needed   Internet Search Fallback
-   ↓                      ↓
-IsUSE              Grade Web Evidence
-   ↓                      ↓
-Final Answer ← Generate → IsSUP → IsUSE
-        ↓
-SQLite Checkpoint / Memory
-```
+![CloudOps Sentinel Architecture](CloudOps%20Sentinel%20Architecture.png)
 
 ## Tech stack
 
