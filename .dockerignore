@@ -12,3 +12,14 @@ env
 .pytest_cache
 tests
 *.log
+
+# Local runtime data
+data/
+uploads/
+
+# SQLite databases
+*.db
+*.sqlite
+*.sqlite3
+*.db-journal
+*.sqlite-journal

@@ -57,3 +57,47 @@ def get_vector_store():
 def get_retriever():
     s = get_settings()
     return get_vector_store().as_retriever(search_kwargs={"k": s.top_k})
+
+
+
+def retrieve_with_scores(query: str, k: int = None):
+    """
+    Retrieve documents from Pinecone along with their raw scores.
+
+    This function is intended for evaluation and benchmarking.
+    It does not modify the existing Self-RAG retriever.
+    """
+    s = get_settings()
+
+    if k is None:
+        k = s.top_k
+
+    if k <= 0:
+        raise ValueError("k must be greater than zero")
+
+    vector_store = get_vector_store()
+
+    results = vector_store.similarity_search_with_score(
+        query,
+        k=k,
+    )
+
+    retrieved_documents = []
+
+    for document, score in results:
+        metadata = document.metadata or {}
+
+        document_name = (
+            metadata.get("document_name")
+            or metadata.get("source")
+            or metadata.get("title")
+            or "unknown"
+        )
+
+        retrieved_documents.append({
+            "document_name": str(document_name),
+            "score": float(score),
+            "metadata": metadata,
+        })
+
+    return retrieved_documents

@@ -20,9 +20,15 @@
 
       <div class="rail-label">CONTROL CENTER</div>
       <nav class="nav">
-        <button class="nav-item active"><span>◈</span> Incident Copilot</button>
-        <button class="nav-item"><span>▱</span> Runbook Vault</button>
-        <button class="nav-item"><span>⌁</span> Audit Trail</button>
+        <button id="copilotNav" class="nav-item active">
+          <span>◈</span> Incident Copilot
+        </button>
+        <button id="vaultNav" class="nav-item">
+          <span>▱</span> Runbook Vault
+        </button>
+        <button id="auditNav" class="nav-item">
+          <span>⌁</span> Audit Trail
+        </button>
       </nav>
 
       <section class="upload-panel">
@@ -55,14 +61,14 @@
         <div class="engine-pill"><span class="pulse"></span> SELF-RAG ONLINE</div>
       </header>
 
-      <section class="metrics">
+      <section id="copilotMetrics" class="metrics">
         <article><span>01</span><div><strong>Retrieve</strong><small>Private runbooks first</small></div></article>
         <article><span>02</span><div><strong>Grade</strong><small>Keep relevant evidence</small></div></article>
         <article><span>03</span><div><strong>Verify</strong><small>IsSUP + IsUSE</small></div></article>
         <article><span>04</span><div><strong>Remember</strong><small>SQLite thread persistence</small></div></article>
       </section>
 
-      <section class="console">
+      <section id="copilotConsole" class="console">
         <div class="console-head">
           <div><span class="terminal-dot"></span><strong>INCIDENT SESSION</strong></div>
           <div class="session-actions"><span id="sessionId" class="session-id">MEMORY / LIVE</span><button id="newSessionBtn" class="new-session-btn">New Session</button></div>
@@ -94,6 +100,73 @@
           <div class="composer-note"><span>SQLite conversation memory enabled</span><span>•</span><span>Private evidence prioritized</span><span>•</span><span>Internet search activates only when needed</span></div>
         </div>
       </section>
+
+      <section id="auditView" class="audit-view" hidden>
+  <div class="audit-header">
+    <div>
+      <div class="eyebrow">SYSTEM OBSERVABILITY</div>
+      <h2>Audit Trail</h2>
+      <p>Monitor recent requests, failures, latency and token usage.</p>
+    </div>
+    <button id="refreshAuditBtn" class="new-session-btn">
+      ↻ Refresh
+    </button>
+  </div>
+
+  <div class="audit-metrics">
+    <article>
+      <small>RECENT REQUESTS</small>
+      <strong id="auditTotal">—</strong>
+    </article>
+    <article>
+      <small>SUCCESSFUL</small>
+      <strong id="auditSuccess">—</strong>
+    </article>
+    <article>
+      <small>FAILED</small>
+      <strong id="auditFailed">—</strong>
+    </article>
+    <article>
+      <small>AVG LATENCY</small>
+      <strong id="auditLatency">—</strong>
+    </article>
+    <article>
+      <small>RATE LIMITS</small>
+      <strong id="auditRateLimits">—</strong>
+    </article>
+  </div>
+
+  <div class="audit-table-panel">
+    <div class="audit-table-heading">
+      <div>
+        <h3>Recent Activity</h3>
+        <small>Latest 50 recorded requests</small>
+      </div>
+      <span id="auditStatus">Waiting to load</span>
+    </div>
+
+    <div class="audit-table-scroll">
+      <table class="audit-table">
+        <thead>
+          <tr>
+            <th>TIME</th>
+            <th>QUESTION</th>
+            <th>STATUS</th>
+            <th>HTTP</th>
+            <th>LATENCY</th>
+            <th>TOKENS</th>
+            <th>ERROR</th>
+          </tr>
+        </thead>
+        <tbody id="auditTableBody">
+          <tr>
+            <td colspan="7">Open Audit Trail to load request history.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
     </main>
   </div>
 <script src="/static/app.js"></script>

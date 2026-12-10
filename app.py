@@ -1,10 +1,16 @@
 from pathlib import Path
 import shutil
+
 from fastapi import FastAPI, Request, UploadFile, File, HTTPException
 from fastapi.responses import HTMLResponse
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 from fastapi.concurrency import run_in_threadpool
+import logging
+
+logger = logging.getLogger(__name__)
+import time
+
 
 
 from src.models import ChatRequest, ChatResponse, UploadResponse
@@ -45,14 +51,86 @@ def health():
     return {"status": "ok", "service": "cloudops-sentinel-self-rag"}
 
 
+
 @app.post("/api/chat", response_model=ChatResponse)
 async def chat(payload: ChatRequest):
+    request_start = time.perf_counter()
+    question = payload.question.strip()
+
     try:
-        result = await run_in_threadpool(run_self_rag, payload.question.strip(), payload.thread_id.strip())
-        await run_in_threadpool(save_audit, payload.question, result)
+        result = await run_in_threadpool(
+            run_self_rag,
+            question,
+            payload.thread_id.strip(),
+        )
+
+        result.setdefault("request_status", "success")
+        result.setdefault("http_status", 200)
+
+        await run_in_threadpool(
+            save_audit,
+            question,
+            result,
+        )
+
         return ChatResponse(**result)
+
     except Exception as e:
-        raise HTTPException(status_code=500, detail=str(e))
+        logger.exception("Chat request failed")
+        error_text = str(e).lower()
+
+        if "429" in error_text or "rate_limit" in error_text:
+            error_category = "rate_limit"
+            http_status = 429
+        elif "401" in error_text or "403" in error_text:
+            error_category = "authentication"
+            http_status = 502
+        elif "timeout" in error_text:
+            error_category = "timeout"
+            http_status = 504
+        else:
+            error_category = "internal_error"
+            http_status = 500
+
+        total_latency_ms = (
+            time.perf_counter() - request_start
+        ) * 1000
+
+        failure_record = {
+            "answer": "",
+            "route": "Failed",
+            "request_status": "failed",
+            "http_status": http_status,
+            "error_category": error_category,
+            "telemetry": {
+                "total_latency_ms": round(total_latency_ms, 2),
+            },
+            "trace": [],
+            "sources": [],
+        }
+
+        try:
+            await run_in_threadpool(
+                save_audit,
+                question,
+                failure_record,
+            )
+        except Exception:
+            # Do not hide the original request failure.
+            pass
+
+        raise HTTPException(
+            status_code=http_status,
+            detail={
+                "error": "Request failed",
+                "category": error_category,
+                "message": (
+                    "The language model rate limit has been reached."
+                    if error_category == "rate_limit"
+                    else "The request could not be completed."
+                ),
+            },
+        )
 
 
 @app.post("/api/upload", response_model=UploadResponse)

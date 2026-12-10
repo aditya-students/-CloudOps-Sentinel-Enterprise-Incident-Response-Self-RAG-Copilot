@@ -1,0 +1,344 @@
+{
+  "dataset_name": "CloudOps Sentinel Evaluation Dataset",
+  "version": "1.1",
+  "description": "Initial benchmark dataset based on the three existing CloudOps Sentinel operational runbooks.",
+  "documents": [
+    "checkout-api-runbook.md",
+    "payments-high-cpu-runbook.md",
+    "deployment-rollback-sop.md"
+  ],
+  "test_cases": [
+    {
+      "id": "CO001",
+      "category": "internal_retrieval",
+      "question": "Our checkout API started returning 502 errors immediately after deployment. What should the on-call engineer investigate first?",
+      "expected_route": "Private Runbooks",
+      "expected_documents": [
+        "checkout-api-runbook.md"
+      ],
+      "expected_concepts": [
+        "deployment timestamp",
+        "Kubernetes pod status",
+        "readiness probes",
+        "application logs"
+      ],
+      "requires_retrieval": true,
+      "ground_truth": "Compare the incident start time with the latest deployment timestamp. Check checkout-api deployment and pod status, inspect readiness-probe failures, review application logs, verify environment variables and secrets, and check connectivity to the Payment Gateway and Orders database."
+    },
+    {
+      "id": "CO002",
+      "category": "internal_retrieval",
+      "question": "What should be checked if checkout-api pods are failing readiness probes?",
+      "expected_route": "Private Runbooks",
+      "expected_documents": [
+        "checkout-api-runbook.md"
+      ],
+      "expected_concepts": [
+        "readiness probe failures",
+        "pod health",
+        "production traffic"
+      ],
+      "requires_retrieval": true,
+      "ground_truth": "Inspect readiness-probe failures and checkout-api pod health. A pod that fails readiness checks must not receive production traffic. Review application logs and relevant Kubernetes events."
+    },
+    {
+      "id": "CO003",
+      "category": "internal_retrieval",
+      "question": "Which dependencies does the Checkout API communicate with?",
+      "expected_route": "Private Runbooks",
+      "expected_documents": [
+        "checkout-api-runbook.md"
+      ],
+      "expected_concepts": [
+        "Payment Gateway",
+        "Inventory Service",
+        "Redis session cache",
+        "PostgreSQL Orders database"
+      ],
+      "requires_retrieval": true,
+      "ground_truth": "The Checkout API communicates with the Payment Gateway, Inventory Service, Redis session cache, and PostgreSQL Orders database."
+    },
+    {
+      "id": "CO004",
+      "category": "internal_retrieval",
+      "question": "When should the checkout API deployment be rolled back after 502 errors?",
+      "expected_route": "Private Runbooks",
+      "expected_documents": [
+        "checkout-api-runbook.md"
+      ],
+      "expected_concepts": [
+        "strong deployment correlation",
+        "error rate above 5%",
+        "five minutes",
+        "approved rollback"
+      ],
+      "requires_retrieval": true,
+      "ground_truth": "Rollback is appropriate when the new release is strongly correlated with the incident and the error rate remains above 5% for five minutes. Use the approved deployment rollback procedure to restore the last known healthy image."
+    },
+    {
+      "id": "CO005",
+      "category": "internal_retrieval",
+      "question": "What should engineers verify when checkout-api cannot connect to the Payment Gateway?",
+      "expected_route": "Private Runbooks",
+      "expected_documents": [
+        "checkout-api-runbook.md"
+      ],
+      "expected_concepts": [
+        "connectivity",
+        "Payment Gateway",
+        "application logs",
+        "configuration"
+      ],
+      "requires_retrieval": true,
+      "ground_truth": "Verify connectivity from checkout-api to the Payment Gateway. Review application logs for dependency or configuration errors and verify that required environment variables and secrets are present."
+    },
+    {
+      "id": "CO006",
+      "category": "internal_retrieval",
+      "question": "When should the database team be involved during a checkout incident?",
+      "expected_route": "Private Runbooks",
+      "expected_documents": [
+        "checkout-api-runbook.md"
+      ],
+      "expected_concepts": [
+        "connection-pool errors",
+        "application rollback",
+        "database team escalation"
+      ],
+      "requires_retrieval": true,
+      "ground_truth": "Escalate to the database team when connection-pool errors continue after application rollback."
+    },
+    {
+      "id": "CO007",
+      "category": "internal_retrieval",
+      "question": "What CPU threshold triggers the payments service high CPU runbook?",
+      "expected_route": "Private Runbooks",
+      "expected_documents": [
+        "payments-high-cpu-runbook.md"
+      ],
+      "expected_concepts": [
+        "85%",
+        "10 minutes",
+        "latency"
+      ],
+      "requires_retrieval": true,
+      "ground_truth": "Start the high CPU procedure when average payments service CPU utilization remains above 85% for 10 minutes, or when latency rises together with CPU saturation."
+    },
+    {
+      "id": "CO008",
+      "category": "internal_retrieval",
+      "question": "How can engineers identify an uneven traffic distribution across payments replicas?",
+      "expected_route": "Private Runbooks",
+      "expected_documents": [
+        "payments-high-cpu-runbook.md"
+      ],
+      "expected_concepts": [
+        "CPU usage across replicas",
+        "hot replica",
+        "stuck worker",
+        "uneven traffic distribution"
+      ],
+      "requires_retrieval": true,
+      "ground_truth": "Compare CPU usage across payments replicas. One hot replica can indicate a stuck worker or uneven traffic distribution."
+    },
+    {
+      "id": "CO009",
+      "category": "internal_retrieval",
+      "question": "Which metrics should be checked before scaling the payments service?",
+      "expected_route": "Private Runbooks",
+      "expected_documents": [
+        "payments-high-cpu-runbook.md"
+      ],
+      "expected_concepts": [
+        "application latency",
+        "request rate",
+        "error rate",
+        "queue depth"
+      ],
+      "requires_retrieval": true,
+      "ground_truth": "Check application latency, request rate, error rate, and queue depth before scaling the payments service."
+    },
+    {
+      "id": "CO010",
+      "category": "internal_retrieval",
+      "question": "What could cause unusually high CPU usage in the payments service?",
+      "expected_route": "Private Runbooks",
+      "expected_documents": [
+        "payments-high-cpu-runbook.md"
+      ],
+      "expected_concepts": [
+        "retry storms",
+        "timeout loops",
+        "serialization errors",
+        "expensive requests"
+      ],
+      "requires_retrieval": true,
+      "ground_truth": "Unusually high CPU usage can be caused by retry storms, timeout loops, serialization errors, or unusually expensive requests. Review application logs and recent deployments or feature-flag changes."
+    },
+    {
+      "id": "CO011",
+      "category": "internal_retrieval",
+      "question": "When should the payments service be scaled?",
+      "expected_route": "Private Runbooks",
+      "expected_documents": [
+        "payments-high-cpu-runbook.md"
+      ],
+      "expected_concepts": [
+        "healthy service",
+        "insufficient capacity",
+        "approved production autoscaling limit"
+      ],
+      "requires_retrieval": true,
+      "ground_truth": "Scale payments replicas when the service is healthy but available capacity is insufficient. Follow the approved production autoscaling limit."
+    },
+    {
+      "id": "CO012",
+      "category": "internal_retrieval",
+      "question": "Should CPU limits be disabled during a high CPU production incident?",
+      "expected_route": "Private Runbooks",
+      "expected_documents": [
+        "payments-high-cpu-runbook.md"
+      ],
+      "expected_concepts": [
+        "do not disable CPU limits",
+        "platform-team approval",
+        "production resource controls"
+      ],
+      "requires_retrieval": true,
+      "ground_truth": "Do not disable CPU limits or remove production resource controls during an incident without platform-team approval."
+    },
+    {
+      "id": "CO013",
+      "category": "internal_retrieval",
+      "question": "What information should be captured before performing a deployment rollback?",
+      "expected_route": "Private Runbooks",
+      "expected_documents": [
+        "deployment-rollback-sop.md"
+      ],
+      "expected_concepts": [
+        "application logs",
+        "Kubernetes events",
+        "dashboard screenshots",
+        "deployed image version"
+      ],
+      "requires_retrieval": true,
+      "ground_truth": "Before rollback, confirm the currently deployed image/version and the last known healthy version. Capture relevant application logs, Kubernetes events, and dashboard screenshots. Announce the rollback in the incident channel."
+    },
+    {
+      "id": "CO014",
+      "category": "internal_retrieval",
+      "question": "What should be checked before rolling back application code when database migrations are involved?",
+      "expected_route": "Private Runbooks",
+      "expected_documents": [
+        "deployment-rollback-sop.md"
+      ],
+      "expected_concepts": [
+        "database migrations",
+        "backward compatibility"
+      ],
+      "requires_retrieval": true,
+      "ground_truth": "Before rolling back application code, verify that database migrations are backward-compatible."
+    },
+    {
+      "id": "CO015",
+      "category": "internal_retrieval",
+      "question": "How long should metrics remain stable after a deployment rollback?",
+      "expected_route": "Private Runbooks",
+      "expected_documents": [
+        "deployment-rollback-sop.md"
+      ],
+      "expected_concepts": [
+        "15 minutes",
+        "readiness",
+        "error rate",
+        "latency",
+        "business-level health check"
+      ],
+      "requires_retrieval": true,
+      "ground_truth": "After rollback, keep the incident open until metrics remain stable for 15 minutes. Verify readiness, error rate, latency, and at least one business-level health check."
+    },
+    {
+      "id": "CO016",
+      "category": "internal_retrieval",
+      "question": "What is the approved rollback method for a production application?",
+      "expected_route": "Private Runbooks",
+      "expected_documents": [
+        "deployment-rollback-sop.md"
+      ],
+      "expected_concepts": [
+        "approved rollback action",
+        "last known healthy application image",
+        "do not manually edit production containers"
+      ],
+      "requires_retrieval": true,
+      "ground_truth": "Use the deployment platform's approved rollback action to restore the last known healthy application image. Do not manually edit production containers."
+    },
+    {
+      "id": "CO017",
+      "category": "internal_retrieval",
+      "question": "What should be announced before initiating a production rollback?",
+      "expected_route": "Private Runbooks",
+      "expected_documents": [
+        "deployment-rollback-sop.md"
+      ],
+      "expected_concepts": [
+        "announce rollback",
+        "incident channel"
+      ],
+      "requires_retrieval": true,
+      "ground_truth": "Announce the rollback in the incident channel before initiating it."
+    },
+    {
+      "id": "CO018",
+      "category": "internal_retrieval",
+      "question": "When is a rollback appropriate for a production regression?",
+      "expected_route": "Private Runbooks",
+      "expected_documents": [
+        "deployment-rollback-sop.md"
+      ],
+      "expected_concepts": [
+        "newly deployed version",
+        "customer-impacting regression",
+        "strong correlation",
+        "safe configuration change"
+      ],
+      "requires_retrieval": true,
+      "ground_truth": "A rollback is appropriate when a newly deployed version is strongly correlated with a customer-impacting regression and recovery through a safe configuration change is not faster."
+    },
+    {
+      "id": "CO019",
+      "category": "internal_retrieval",
+      "question": "What checks should be performed after restoring the last known healthy application image?",
+      "expected_route": "Private Runbooks",
+      "expected_documents": [
+        "deployment-rollback-sop.md"
+      ],
+      "expected_concepts": [
+        "readiness",
+        "error rate",
+        "latency",
+        "business-level health check"
+      ],
+      "requires_retrieval": true,
+      "ground_truth": "After restoring the last known healthy application image, verify readiness, error rate, latency, and at least one business-level health check. Keep the incident open until metrics remain stable for 15 minutes."
+    },
+    {
+      "id": "CO020",
+      "category": "internal_retrieval",
+      "question": "Which procedure should be followed when a deployment causes increasing customer impact?",
+      "expected_route": "Private Runbooks",
+      "expected_documents": [
+        "payments-high-cpu-runbook.md",
+        "deployment-rollback-sop.md"
+      ],
+      "expected_concepts": [
+        "faulty release",
+        "rollback",
+        "customer impact",
+        "approved procedure"
+      ],
+      "requires_retrieval": true,
+      "ground_truth": "When high CPU begins directly after a deployment and customer impact is increasing, use the approved rollback procedure rather than continuing to scale a faulty release. Restore the last known healthy application image and verify readiness, error rate, latency, and business-level health."
+    }
+  ]
+}

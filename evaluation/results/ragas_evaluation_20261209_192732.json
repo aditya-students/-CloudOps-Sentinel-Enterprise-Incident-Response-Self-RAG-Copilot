@@ -1,0 +1,84 @@
+{
+  "project": "CloudOps Sentinel",
+  "evaluation_type": "RAGAS",
+  "dataset_name": "CloudOps Sentinel Evaluation Dataset",
+  "dataset_version": "1.1",
+  "model": "openai/gpt-oss-120b",
+  "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+  "generated_at": "2026-12-09T19:27:32.875570+00:00",
+  "summary": {
+    "total_cases": 1,
+    "completed_cases": 1,
+    "failed_cases": 0,
+    "metrics": {
+      "faithfulness": {
+        "average": null,
+        "successful_evaluations": 0,
+        "failed_evaluations": 1
+      },
+      "answer_relevancy": {
+        "average": 0.4217,
+        "successful_evaluations": 1,
+        "failed_evaluations": 0
+      },
+      "context_precision": {
+        "average": null,
+        "successful_evaluations": 0,
+        "failed_evaluations": 1
+      },
+      "context_recall": {
+        "average": 1.0,
+        "successful_evaluations": 1,
+        "failed_evaluations": 0
+      }
+    },
+    "average_latency_seconds": 77.287
+  },
+  "results": [
+    {
+      "id": "CO001",
+      "question": "Our checkout API started returning 502 errors immediately after deployment. What should the on-call engineer investigate first?",
+      "status": "completed",
+      "route": "Private Runbooks",
+      "used_web_search": false,
+      "support_status": "fully_supported",
+      "answer": "**First investigation step – correlate the incident with the recent release**\n\n1. **Check the deployment timeline**  \n   - Look at the timestamp of the most recent `checkout‑api` deployment (e.g., Helm/ArgoCD release history, CI/CD pipeline logs).  \n   - Compare that timestamp to the exact moment the 502 errors began.  \n\n2. **Determine correlation**  \n   - If the 502 surge started **at the same time** (or within a few seconds) as the deployment, the release is the most likely cause and you should continue down the runbook’s ordered checklist (pod status, readiness probes, logs, env vars, connectivity, etc.).  \n\n*Why this matters:* The runbook specifies that when 502 responses appear **immediately after a release**, the on‑call engineer should first verify whether the incident start time aligns with the latest deployment timestamp. This establishes whether the new release is the trigger before taking further actions such as rolling back.  \n\n> **Caution:** Do not delete or restart pods at this stage; preserve logs and events for later diagnosis (see the “Do not delete pods repeatedly” note).",
+      "answer_contexts": [
+        "# Checkout API Production Runbook\n\n## Service overview\nThe Checkout API receives checkout requests from the web application and communicates with the Payment Gateway, Inventory Service, Redis session cache, and PostgreSQL Orders database. Production traffic enters through the public load balancer and is forwarded to the checkout-api Kubernetes deployment.\n\n## 502 errors after a deployment\nWhen 502 responses begin immediately after a release, the on-call engineer should use the following order of checks:",
+        "1. Compare the incident start time with the latest deployment timestamp.\n2. Check Kubernetes deployment and pod status for `checkout-api`.\n3. Inspect readiness-probe failures before restarting pods. A pod that fails readiness must not receive production traffic.\n4. Review the latest checkout-api application logs for startup, dependency, or configuration errors.\n5. Verify that required environment variables and secrets are present in the new deployment.\n6. Check connectivity from checkout-api to the Payment Gateway and Orders database.\n7. If the new release is strongly correlated with the incident and the error rate remains above 5% for five minutes, roll back to the last known healthy image using the approved deployment rollback procedure.",
+        "Do not delete pods repeatedly as a first response. Preserve logs and events needed for diagnosis.\n\n## Escalation\nEscalate to the platform team when the load balancer cannot reach healthy checkout-api pods even though readiness checks are passing. Escalate to the database team when connection-pool errors continue after application rollback."
+      ],
+      "retrieval_contexts": [
+        "# Checkout API Production Runbook\n\n## Service overview\nThe Checkout API receives checkout requests from the web application and communicates with the Payment Gateway, Inventory Service, Redis session cache, and PostgreSQL Orders database. Production traffic enters through the public load balancer and is forwarded to the checkout-api Kubernetes deployment.\n\n## 502 errors after a deployment\nWhen 502 responses begin immediately after a release, the on-call engineer should use the following order of checks:",
+        "1. Compare the incident start time with the latest deployment timestamp.\n2. Check Kubernetes deployment and pod status for `checkout-api`.\n3. Inspect readiness-probe failures before restarting pods. A pod that fails readiness must not receive production traffic.\n4. Review the latest checkout-api application logs for startup, dependency, or configuration errors.\n5. Verify that required environment variables and secrets are present in the new deployment.\n6. Check connectivity from checkout-api to the Payment Gateway and Orders database.\n7. If the new release is strongly correlated with the incident and the error rate remains above 5% for five minutes, roll back to the last known healthy image using the approved deployment rollback procedure.",
+        "## Response procedure\n1. Confirm whether traffic volume increased abnormally.\n2. Compare CPU usage across replicas. One hot replica can indicate a stuck worker or uneven traffic distribution.\n3. Check application latency, request rate, error rate, and queue depth before scaling.\n4. Inspect recent deployments and feature-flag changes.\n5. Review logs for retry storms, timeout loops, serialization errors, or unusually expensive requests.\n6. If the service is healthy but capacity is insufficient, scale replicas according to the approved production autoscaling limit.\n7. If high CPU began directly after a deployment and customer impact is increasing, use the rollback procedure rather than continuing to scale a faulty release.",
+        "Do not delete pods repeatedly as a first response. Preserve logs and events needed for diagnosis.\n\n## Escalation\nEscalate to the platform team when the load balancer cannot reach healthy checkout-api pods even though readiness checks are passing. Escalate to the database team when connection-pool errors continue after application rollback.",
+        "After rollback, verify readiness, error rate, latency, and at least one business-level health check. Keep the incident open until metrics remain stable for 15 minutes."
+      ],
+      "scores": {
+        "faithfulness": null,
+        "answer_relevancy": 0.4216558450787123,
+        "context_precision": null,
+        "context_recall": 1.0
+      },
+      "metric_errors": {
+        "faithfulness": "IncompleteOutputException: The output is incomplete due to a max_tokens length limit.",
+        "context_precision": "InstructorRetryException: Error code: 429 - Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kecnt4sef9hrke53fes4q955` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 5937, Requested 2109. Please try again in 345ms. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing"
+      },
+      "context_counts": {
+        "answer_contexts": 3,
+        "retrieval_contexts": 5
+      },
+      "latency_seconds": 77.287,
+      "sources": [
+        {
+          "type": "internal",
+          "title": "checkout-api-runbook.md",
+          "source": "D:\\Projects\\CloudOps Sentinel Enterprise Incident Response Self RAG Copilot\\documents\\checkout-api-runbook.md",
+          "url": null,
+          "page": null
+        }
+      ]
+    }
+  ]
+}

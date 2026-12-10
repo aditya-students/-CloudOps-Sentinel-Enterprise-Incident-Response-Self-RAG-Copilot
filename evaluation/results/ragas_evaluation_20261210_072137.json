@@ -1,0 +1,596 @@
+{
+  "project": "CloudOps Sentinel",
+  "evaluation_type": "RAGAS",
+  "evaluation_status": "paused_rate_limit",
+  "completed_cases": 20,
+  "total_cases": 20,
+  "dataset_name": "CloudOps Sentinel Evaluation Dataset",
+  "dataset_version": "1.1",
+  "model": "openai/gpt-oss-120b",
+  "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+  "generated_at": "2026-12-10T17:15:42.335638+00:00",
+  "summary": {
+    "total_cases": 20,
+    "completed_cases": 9,
+    "failed_cases": 11,
+    "retrieval_status": {
+      "documents_available": 9,
+      "no_documents_retrieved": 0,
+      "all_documents_filtered": 0,
+      "retrieval_not_attempted": 0,
+      "self_rag_failed": 11
+    },
+    "metrics": {
+      "faithfulness": {
+        "average": 0.7725,
+        "successful_evaluations": 9,
+        "failed_evaluations": 0,
+        "skipped_evaluations": 0,
+        "not_evaluated": 11
+      },
+      "answer_relevancy": {
+        "average": 0.8206,
+        "successful_evaluations": 9,
+        "failed_evaluations": 0,
+        "skipped_evaluations": 0,
+        "not_evaluated": 11
+      },
+      "context_precision": {
+        "average": 0.9026,
+        "successful_evaluations": 8,
+        "failed_evaluations": 1,
+        "skipped_evaluations": 0,
+        "not_evaluated": 11
+      },
+      "context_recall": {
+        "average": 1.0,
+        "successful_evaluations": 8,
+        "failed_evaluations": 1,
+        "skipped_evaluations": 0,
+        "not_evaluated": 11
+      }
+    },
+    "average_latency_seconds": 69.716
+  },
+  "results": [
+    {
+      "id": "CO001",
+      "question": "Our checkout API started returning 502 errors immediately after deployment. What should the on-call engineer investigate first?",
+      "status": "completed",
+      "route": "Private Runbooks",
+      "used_web_search": false,
+      "support_status": "fully_supported",
+      "usefulness": "useful",
+      "answer": "**First thing to check:** Compare the incident start time with the timestamp of the most recent deployment.\n\n- Pull the deployment history (e.g., from your CI/CD system or the Kubernetes rollout status) and note when the latest `checkout‑api` image was released.  \n- Verify that the 502 errors began **at the same moment** (or shortly after) that deployment completed.\n\nIf the timestamps line up, the deployment is the likely trigger and you can proceed through the rest of the run‑book in order (pod status, readiness probes, logs, env vars, downstream connectivity, etc.).  \n\n*Note:* Do **not** delete pods as a first response; preserve their logs and events for later diagnosis.",
+      "answer_contexts": [
+        "# Checkout API Production Runbook\n\n## Service overview\nThe Checkout API receives checkout requests from the web application and communicates with the Payment Gateway, Inventory Service, Redis session cache, and PostgreSQL Orders database. Production traffic enters through the public load balancer and is forwarded to the checkout-api Kubernetes deployment.\n\n## 502 errors after a deployment\nWhen 502 responses begin immediately after a release, the on-call engineer should use the following order of checks:",
+        "1. Compare the incident start time with the latest deployment timestamp.\n2. Check Kubernetes deployment and pod status for `checkout-api`.\n3. Inspect readiness-probe failures before restarting pods. A pod that fails readiness must not receive production traffic.\n4. Review the latest checkout-api application logs for startup, dependency, or configuration errors.\n5. Verify that required environment variables and secrets are present in the new deployment.\n6. Check connectivity from checkout-api to the Payment Gateway and Orders database.\n7. If the new release is strongly correlated with the incident and the error rate remains above 5% for five minutes, roll back to the last known healthy image using the approved deployment rollback procedure.",
+        "Do not delete pods repeatedly as a first response. Preserve logs and events needed for diagnosis.\n\n## Escalation\nEscalate to the platform team when the load balancer cannot reach healthy checkout-api pods even though readiness checks are passing. Escalate to the database team when connection-pool errors continue after application rollback."
+      ],
+      "retrieval_contexts": [
+        "# Checkout API Production Runbook\n\n## Service overview\nThe Checkout API receives checkout requests from the web application and communicates with the Payment Gateway, Inventory Service, Redis session cache, and PostgreSQL Orders database. Production traffic enters through the public load balancer and is forwarded to the checkout-api Kubernetes deployment.\n\n## 502 errors after a deployment\nWhen 502 responses begin immediately after a release, the on-call engineer should use the following order of checks:",
+        "1. Compare the incident start time with the latest deployment timestamp.\n2. Check Kubernetes deployment and pod status for `checkout-api`.\n3. Inspect readiness-probe failures before restarting pods. A pod that fails readiness must not receive production traffic.\n4. Review the latest checkout-api application logs for startup, dependency, or configuration errors.\n5. Verify that required environment variables and secrets are present in the new deployment.\n6. Check connectivity from checkout-api to the Payment Gateway and Orders database.\n7. If the new release is strongly correlated with the incident and the error rate remains above 5% for five minutes, roll back to the last known healthy image using the approved deployment rollback procedure.",
+        "## Response procedure\n1. Confirm whether traffic volume increased abnormally.\n2. Compare CPU usage across replicas. One hot replica can indicate a stuck worker or uneven traffic distribution.\n3. Check application latency, request rate, error rate, and queue depth before scaling.\n4. Inspect recent deployments and feature-flag changes.\n5. Review logs for retry storms, timeout loops, serialization errors, or unusually expensive requests.\n6. If the service is healthy but capacity is insufficient, scale replicas according to the approved production autoscaling limit.\n7. If high CPU began directly after a deployment and customer impact is increasing, use the rollback procedure rather than continuing to scale a faulty release.",
+        "Do not delete pods repeatedly as a first response. Preserve logs and events needed for diagnosis.\n\n## Escalation\nEscalate to the platform team when the load balancer cannot reach healthy checkout-api pods even though readiness checks are passing. Escalate to the database team when connection-pool errors continue after application rollback.",
+        "After rollback, verify readiness, error rate, latency, and at least one business-level health check. Keep the incident open until metrics remain stable for 15 minutes."
+      ],
+      "retrieval_status": "documents_available",
+      "scores": {
+        "faithfulness": 0.7142857142857143,
+        "answer_relevancy": 0.7702801846369912,
+        "context_precision": 0.99999999998,
+        "context_recall": 1.0
+      },
+      "metric_errors": {},
+      "metric_skips": {},
+      "context_counts": {
+        "answer_contexts": 3,
+        "retrieval_contexts": 5
+      },
+      "latency_seconds": 137.722,
+      "sources": [
+        {
+          "type": "internal",
+          "title": "checkout-api-runbook.md",
+          "source": "D:\\Projects\\CloudOps Sentinel Enterprise Incident Response Self RAG Copilot\\documents\\checkout-api-runbook.md",
+          "url": null,
+          "page": null
+        }
+      ]
+    },
+    {
+      "id": "CO002",
+      "question": "What should be checked if checkout-api pods are failing readiness probes?",
+      "status": "completed",
+      "route": "Private Runbooks",
+      "used_web_search": false,
+      "support_status": "fully_supported",
+      "usefulness": "useful",
+      "answer": "**Checklist for a checkout‑api pod that is failing its readiness probe**\n\n1. **Correlate with recent code changes**  \n   - Compare the incident start time to the timestamp of the latest checkout‑api deployment. If the failure began right after a release, the new image is a primary suspect.\n\n2. **Verify Kubernetes objects**  \n   - Run `kubectl get deployment checkout-api` and `kubectl get pods -l app=checkout-api` to confirm the deployment is healthy and to see which pods are in *Ready* vs *NotReady* state.  \n   - Look at the pod events (`kubectl describe pod <pod>`) for any immediate errors reported by the readiness probe.\n\n3. **Inspect the readiness‑probe details**  \n   - Review the probe definition (path, port, timeout, period, failureThreshold).  \n   - Check the pod’s logs for the exact reason the probe is failing (e.g., HTTP 500, connection timeout, missing endpoint).\n\n4. **Collect application start‑up logs**  \n   - Pull the latest checkout‑api container logs (`kubectl logs <pod>`) and search for startup, dependency, or configuration errors that would prevent the service from becoming ready.\n\n5. **Validate configuration**  \n   - Confirm that all required environment variables and Kubernetes secrets/config‑maps are present and correctly mounted in the new deployment. Missing or malformed values often cause the service to refuse traffic.\n\n6. **Test external dependencies**  \n   - From inside a failing pod (or a temporary debug pod in the same namespace), attempt to reach:\n     - **Payment Gateway** endpoint  \n     - **Orders PostgreSQL** database  \n     - **Inventory Service** and **Redis** if they are part of the readiness logic  \n   - Network or authentication failures to any of these services will cause the readiness probe to fail.\n\n7. **Avoid destructive first actions**  \n   - Do **not** delete or recreate the pods as an initial step; this can discard valuable logs and events needed for diagnosis.\n\n8. **Escalation triggers**  \n   - If the load balancer reports it cannot reach any healthy checkout‑api pods **even though** the readiness checks are now passing, escalate to the **platform team**.  \n   - If, after a rollback, you still see connection‑pool errors to the database, involve the **database team**.\n\n9. **Rollback (if warranted)**  \n   - If the new release is strongly correlated with the incident and the error rate stays > 5 % for ≥ 5 minutes, initiate the approved rollback procedure. After rollback, verify readiness, error rate, latency, and at least one business‑level health check, keeping the incident open until metrics are stable for 15 minutes (see *deployment‑rollback‑sop.md*).\n\n---\n\n**Cautions from the runbook**\n\n- Preserve all pod logs and events; they are required for root‑cause analysis.  \n- Deleting pods repeatedly can obscure the underlying issue and waste time.  \n\nFollow the steps in the order above to isolate the cause of the readiness‑probe failures before taking remedial actions such as a rollback.",
+      "answer_contexts": [
+        "1. Compare the incident start time with the latest deployment timestamp.\n2. Check Kubernetes deployment and pod status for `checkout-api`.\n3. Inspect readiness-probe failures before restarting pods. A pod that fails readiness must not receive production traffic.\n4. Review the latest checkout-api application logs for startup, dependency, or configuration errors.\n5. Verify that required environment variables and secrets are present in the new deployment.\n6. Check connectivity from checkout-api to the Payment Gateway and Orders database.\n7. If the new release is strongly correlated with the incident and the error rate remains above 5% for five minutes, roll back to the last known healthy image using the approved deployment rollback procedure.",
+        "Do not delete pods repeatedly as a first response. Preserve logs and events needed for diagnosis.\n\n## Escalation\nEscalate to the platform team when the load balancer cannot reach healthy checkout-api pods even though readiness checks are passing. Escalate to the database team when connection-pool errors continue after application rollback.",
+        "# Checkout API Production Runbook\n\n## Service overview\nThe Checkout API receives checkout requests from the web application and communicates with the Payment Gateway, Inventory Service, Redis session cache, and PostgreSQL Orders database. Production traffic enters through the public load balancer and is forwarded to the checkout-api Kubernetes deployment.\n\n## 502 errors after a deployment\nWhen 502 responses begin immediately after a release, the on-call engineer should use the following order of checks:",
+        "After rollback, verify readiness, error rate, latency, and at least one business-level health check. Keep the incident open until metrics remain stable for 15 minutes."
+      ],
+      "retrieval_contexts": [
+        "1. Compare the incident start time with the latest deployment timestamp.\n2. Check Kubernetes deployment and pod status for `checkout-api`.\n3. Inspect readiness-probe failures before restarting pods. A pod that fails readiness must not receive production traffic.\n4. Review the latest checkout-api application logs for startup, dependency, or configuration errors.\n5. Verify that required environment variables and secrets are present in the new deployment.\n6. Check connectivity from checkout-api to the Payment Gateway and Orders database.\n7. If the new release is strongly correlated with the incident and the error rate remains above 5% for five minutes, roll back to the last known healthy image using the approved deployment rollback procedure.",
+        "Do not delete pods repeatedly as a first response. Preserve logs and events needed for diagnosis.\n\n## Escalation\nEscalate to the platform team when the load balancer cannot reach healthy checkout-api pods even though readiness checks are passing. Escalate to the database team when connection-pool errors continue after application rollback.",
+        "# Checkout API Production Runbook\n\n## Service overview\nThe Checkout API receives checkout requests from the web application and communicates with the Payment Gateway, Inventory Service, Redis session cache, and PostgreSQL Orders database. Production traffic enters through the public load balancer and is forwarded to the checkout-api Kubernetes deployment.\n\n## 502 errors after a deployment\nWhen 502 responses begin immediately after a release, the on-call engineer should use the following order of checks:",
+        "## Response procedure\n1. Confirm whether traffic volume increased abnormally.\n2. Compare CPU usage across replicas. One hot replica can indicate a stuck worker or uneven traffic distribution.\n3. Check application latency, request rate, error rate, and queue depth before scaling.\n4. Inspect recent deployments and feature-flag changes.\n5. Review logs for retry storms, timeout loops, serialization errors, or unusually expensive requests.\n6. If the service is healthy but capacity is insufficient, scale replicas according to the approved production autoscaling limit.\n7. If high CPU began directly after a deployment and customer impact is increasing, use the rollback procedure rather than continuing to scale a faulty release.",
+        "After rollback, verify readiness, error rate, latency, and at least one business-level health check. Keep the incident open until metrics remain stable for 15 minutes."
+      ],
+      "retrieval_status": "documents_available",
+      "scores": {
+        "faithfulness": 0.6086956521739131,
+        "answer_relevancy": 0.9335643276214017,
+        "context_precision": 0.8874999999778125,
+        "context_recall": 1.0
+      },
+      "metric_errors": {},
+      "metric_skips": {},
+      "context_counts": {
+        "answer_contexts": 4,
+        "retrieval_contexts": 5
+      },
+      "latency_seconds": 253.651,
+      "sources": [
+        {
+          "type": "internal",
+          "title": "checkout-api-runbook.md",
+          "source": "D:\\Projects\\CloudOps Sentinel Enterprise Incident Response Self RAG Copilot\\documents\\checkout-api-runbook.md",
+          "url": null,
+          "page": null
+        },
+        {
+          "type": "internal",
+          "title": "deployment-rollback-sop.md",
+          "source": "D:\\Projects\\CloudOps Sentinel Enterprise Incident Response Self RAG Copilot\\documents\\deployment-rollback-sop.md",
+          "url": null,
+          "page": null
+        }
+      ]
+    },
+    {
+      "id": "CO003",
+      "question": "Which dependencies does the Checkout API communicate with?",
+      "status": "completed",
+      "route": "Private Runbooks",
+      "used_web_search": false,
+      "support_status": "fully_supported",
+      "usefulness": "useful",
+      "answer": "The Checkout API communicates with the following dependencies, as stated in the “Service overview” of its production runbook:\n\n- **Payment Gateway** – an external service used to process payments.  \n- **Inventory Service** – an internal service that validates and reserves stock.  \n- **Redis session cache** – used to store user‑session data during checkout.  \n- **PostgreSQL Orders database** – where order records are persisted.",
+      "answer_contexts": [
+        "# Checkout API Production Runbook\n\n## Service overview\nThe Checkout API receives checkout requests from the web application and communicates with the Payment Gateway, Inventory Service, Redis session cache, and PostgreSQL Orders database. Production traffic enters through the public load balancer and is forwarded to the checkout-api Kubernetes deployment.\n\n## 502 errors after a deployment\nWhen 502 responses begin immediately after a release, the on-call engineer should use the following order of checks:",
+        "1. Compare the incident start time with the latest deployment timestamp.\n2. Check Kubernetes deployment and pod status for `checkout-api`.\n3. Inspect readiness-probe failures before restarting pods. A pod that fails readiness must not receive production traffic.\n4. Review the latest checkout-api application logs for startup, dependency, or configuration errors.\n5. Verify that required environment variables and secrets are present in the new deployment.\n6. Check connectivity from checkout-api to the Payment Gateway and Orders database.\n7. If the new release is strongly correlated with the incident and the error rate remains above 5% for five minutes, roll back to the last known healthy image using the approved deployment rollback procedure.",
+        "Do not delete pods repeatedly as a first response. Preserve logs and events needed for diagnosis.\n\n## Escalation\nEscalate to the platform team when the load balancer cannot reach healthy checkout-api pods even though readiness checks are passing. Escalate to the database team when connection-pool errors continue after application rollback."
+      ],
+      "retrieval_contexts": [
+        "# Checkout API Production Runbook\n\n## Service overview\nThe Checkout API receives checkout requests from the web application and communicates with the Payment Gateway, Inventory Service, Redis session cache, and PostgreSQL Orders database. Production traffic enters through the public load balancer and is forwarded to the checkout-api Kubernetes deployment.\n\n## 502 errors after a deployment\nWhen 502 responses begin immediately after a release, the on-call engineer should use the following order of checks:",
+        "1. Compare the incident start time with the latest deployment timestamp.\n2. Check Kubernetes deployment and pod status for `checkout-api`.\n3. Inspect readiness-probe failures before restarting pods. A pod that fails readiness must not receive production traffic.\n4. Review the latest checkout-api application logs for startup, dependency, or configuration errors.\n5. Verify that required environment variables and secrets are present in the new deployment.\n6. Check connectivity from checkout-api to the Payment Gateway and Orders database.\n7. If the new release is strongly correlated with the incident and the error rate remains above 5% for five minutes, roll back to the last known healthy image using the approved deployment rollback procedure.",
+        "Do not delete pods repeatedly as a first response. Preserve logs and events needed for diagnosis.\n\n## Escalation\nEscalate to the platform team when the load balancer cannot reach healthy checkout-api pods even though readiness checks are passing. Escalate to the database team when connection-pool errors continue after application rollback.",
+        "# Payments Service High CPU Runbook\n\n## Trigger\nStart this procedure when average CPU utilization for the payments service remains above 85% for 10 minutes or when latency rises together with CPU saturation.",
+        "After rollback, verify readiness, error rate, latency, and at least one business-level health check. Keep the incident open until metrics remain stable for 15 minutes."
+      ],
+      "retrieval_status": "documents_available",
+      "scores": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.9876561010828088,
+        "context_precision": 0.99999999995,
+        "context_recall": 1.0
+      },
+      "metric_errors": {},
+      "metric_skips": {},
+      "context_counts": {
+        "answer_contexts": 3,
+        "retrieval_contexts": 5
+      },
+      "latency_seconds": 161.653,
+      "sources": [
+        {
+          "type": "internal",
+          "title": "checkout-api-runbook.md",
+          "source": "D:\\Projects\\CloudOps Sentinel Enterprise Incident Response Self RAG Copilot\\documents\\checkout-api-runbook.md",
+          "url": null,
+          "page": null
+        }
+      ]
+    },
+    {
+      "id": "CO004",
+      "question": "When should the checkout API deployment be rolled back after 502 errors?",
+      "status": "completed",
+      "route": "Private Runbooks",
+      "used_web_search": false,
+      "support_status": "fully_supported",
+      "usefulness": "useful",
+      "answer": "**Rollback timing for the Checkout API**\n\nAccording to the **Checkout API Production Runbook** and the **Production Deployment Rollback SOP**, you should roll back the deployment **only after you have verified that the 502 errors are strongly correlated with the new release and the error rate stays elevated**:\n\n1. **Correlate the incident with the deployment** – confirm that the incident start time matches the timestamp of the most recent checkout‑api deployment.  \n2. **Validate the error rate** – if the 502 error rate remains **above 5 % for at least five minutes** after the release, the regression is considered persistent.  \n3. **Complete the pre‑rollback checks** (as per the Rollback SOP):\n   - Capture logs, Kubernetes events, and screenshots.  \n   - Announce the intended rollback in the incident channel.  \n   - Ensure any database migrations are backward‑compatible.  \n\n**When these conditions are met, execute the approved rollback procedure to restore the last known healthy image.**  \n\n*Do not roll back solely on isolated or transient 502s; wait for the sustained >5 % error rate over the five‑minute window and complete the pre‑rollback verification steps.*",
+      "answer_contexts": [
+        "# Checkout API Production Runbook\n\n## Service overview\nThe Checkout API receives checkout requests from the web application and communicates with the Payment Gateway, Inventory Service, Redis session cache, and PostgreSQL Orders database. Production traffic enters through the public load balancer and is forwarded to the checkout-api Kubernetes deployment.\n\n## 502 errors after a deployment\nWhen 502 responses begin immediately after a release, the on-call engineer should use the following order of checks:",
+        "1. Compare the incident start time with the latest deployment timestamp.\n2. Check Kubernetes deployment and pod status for `checkout-api`.\n3. Inspect readiness-probe failures before restarting pods. A pod that fails readiness must not receive production traffic.\n4. Review the latest checkout-api application logs for startup, dependency, or configuration errors.\n5. Verify that required environment variables and secrets are present in the new deployment.\n6. Check connectivity from checkout-api to the Payment Gateway and Orders database.\n7. If the new release is strongly correlated with the incident and the error rate remains above 5% for five minutes, roll back to the last known healthy image using the approved deployment rollback procedure.",
+        "# Production Deployment Rollback SOP\n\nA rollback is appropriate when a newly deployed version is strongly correlated with a customer-impacting regression and recovery through a safe configuration change is not faster.\n\n## Pre-rollback checks\n- Confirm the currently deployed image/version and the last known healthy version.\n- Capture relevant application logs, Kubernetes events, and dashboard screenshots.\n- Announce the rollback in the incident channel.\n- Verify that database migrations are backward-compatible before rolling back application code.\n\n## Rollback\nUse the deployment platform's approved rollback action to restore the last known healthy application image. Do not manually edit production containers."
+      ],
+      "retrieval_contexts": [
+        "# Checkout API Production Runbook\n\n## Service overview\nThe Checkout API receives checkout requests from the web application and communicates with the Payment Gateway, Inventory Service, Redis session cache, and PostgreSQL Orders database. Production traffic enters through the public load balancer and is forwarded to the checkout-api Kubernetes deployment.\n\n## 502 errors after a deployment\nWhen 502 responses begin immediately after a release, the on-call engineer should use the following order of checks:",
+        "1. Compare the incident start time with the latest deployment timestamp.\n2. Check Kubernetes deployment and pod status for `checkout-api`.\n3. Inspect readiness-probe failures before restarting pods. A pod that fails readiness must not receive production traffic.\n4. Review the latest checkout-api application logs for startup, dependency, or configuration errors.\n5. Verify that required environment variables and secrets are present in the new deployment.\n6. Check connectivity from checkout-api to the Payment Gateway and Orders database.\n7. If the new release is strongly correlated with the incident and the error rate remains above 5% for five minutes, roll back to the last known healthy image using the approved deployment rollback procedure.",
+        "After rollback, verify readiness, error rate, latency, and at least one business-level health check. Keep the incident open until metrics remain stable for 15 minutes.",
+        "# Production Deployment Rollback SOP\n\nA rollback is appropriate when a newly deployed version is strongly correlated with a customer-impacting regression and recovery through a safe configuration change is not faster.\n\n## Pre-rollback checks\n- Confirm the currently deployed image/version and the last known healthy version.\n- Capture relevant application logs, Kubernetes events, and dashboard screenshots.\n- Announce the rollback in the incident channel.\n- Verify that database migrations are backward-compatible before rolling back application code.\n\n## Rollback\nUse the deployment platform's approved rollback action to restore the last known healthy application image. Do not manually edit production containers.",
+        "Do not delete pods repeatedly as a first response. Preserve logs and events needed for diagnosis.\n\n## Escalation\nEscalate to the platform team when the load balancer cannot reach healthy checkout-api pods even though readiness checks are passing. Escalate to the database team when connection-pool errors continue after application rollback."
+      ],
+      "retrieval_status": "documents_available",
+      "scores": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.7755958547490117,
+        "context_precision": 0.9166666666361111,
+        "context_recall": 1.0
+      },
+      "metric_errors": {},
+      "metric_skips": {},
+      "context_counts": {
+        "answer_contexts": 3,
+        "retrieval_contexts": 5
+      },
+      "latency_seconds": 130.31,
+      "sources": [
+        {
+          "type": "internal",
+          "title": "checkout-api-runbook.md",
+          "source": "D:\\Projects\\CloudOps Sentinel Enterprise Incident Response Self RAG Copilot\\documents\\checkout-api-runbook.md",
+          "url": null,
+          "page": null
+        },
+        {
+          "type": "internal",
+          "title": "deployment-rollback-sop.md",
+          "source": "D:\\Projects\\CloudOps Sentinel Enterprise Incident Response Self RAG Copilot\\documents\\deployment-rollback-sop.md",
+          "url": null,
+          "page": null
+        }
+      ]
+    },
+    {
+      "id": "CO005",
+      "question": "What should engineers verify when checkout-api cannot connect to the Payment Gateway?",
+      "status": "completed",
+      "route": "Private Runbooks",
+      "used_web_search": false,
+      "support_status": "fully_supported",
+      "usefulness": "useful",
+      "answer": "**Verification checklist for a checkout‑api → Payment Gateway connectivity failure**  \n\n1. **Confirm the deployment context**  \n   * Compare the incident start time with the most recent checkout‑api deployment timestamp (step 1 of the runbook).  \n\n2. **Validate pod health and readiness**  \n   * Ensure the checkout‑api deployment and its pods are running (step 2).  \n   * Verify that the readiness probe is passing – a pod that fails readiness must not be receiving traffic (step 3).  \n\n3. **Inspect application logs**  \n   * Look for startup, dependency, or configuration errors that mention the Payment Gateway (step 4).  \n\n4. **Check environment configuration**  \n   * Confirm that all required environment variables and secrets for the Payment Gateway (e.g., endpoint URL, API keys, TLS certificates) are present in the new deployment (step 5).  \n\n5. **Test network connectivity**  \n   * From a checkout‑api pod, run a connectivity test (e.g., `curl`, `nc`, or a custom health‑check script) to the Payment Gateway endpoint.  \n   * Also verify connectivity to the Orders database, as both are listed together in step 6.  \n\n6. **Take corrective action if needed**  \n   * If the connectivity test fails and the release is strongly correlated with the incident, roll back to the last known healthy image using the approved rollback procedure (step 7).  \n\n**Caution** – Do **not** delete pods repeatedly as a first response; preserve logs and events for diagnosis (runbook note).  \n\nIf after these checks the load balancer still cannot reach healthy checkout‑api pods, or connection‑pool errors persist after a rollback, follow the escalation paths outlined in the runbook.",
+      "answer_contexts": [
+        "# Checkout API Production Runbook\n\n## Service overview\nThe Checkout API receives checkout requests from the web application and communicates with the Payment Gateway, Inventory Service, Redis session cache, and PostgreSQL Orders database. Production traffic enters through the public load balancer and is forwarded to the checkout-api Kubernetes deployment.\n\n## 502 errors after a deployment\nWhen 502 responses begin immediately after a release, the on-call engineer should use the following order of checks:",
+        "1. Compare the incident start time with the latest deployment timestamp.\n2. Check Kubernetes deployment and pod status for `checkout-api`.\n3. Inspect readiness-probe failures before restarting pods. A pod that fails readiness must not receive production traffic.\n4. Review the latest checkout-api application logs for startup, dependency, or configuration errors.\n5. Verify that required environment variables and secrets are present in the new deployment.\n6. Check connectivity from checkout-api to the Payment Gateway and Orders database.\n7. If the new release is strongly correlated with the incident and the error rate remains above 5% for five minutes, roll back to the last known healthy image using the approved deployment rollback procedure.",
+        "Do not delete pods repeatedly as a first response. Preserve logs and events needed for diagnosis.\n\n## Escalation\nEscalate to the platform team when the load balancer cannot reach healthy checkout-api pods even though readiness checks are passing. Escalate to the database team when connection-pool errors continue after application rollback."
+      ],
+      "retrieval_contexts": [
+        "# Checkout API Production Runbook\n\n## Service overview\nThe Checkout API receives checkout requests from the web application and communicates with the Payment Gateway, Inventory Service, Redis session cache, and PostgreSQL Orders database. Production traffic enters through the public load balancer and is forwarded to the checkout-api Kubernetes deployment.\n\n## 502 errors after a deployment\nWhen 502 responses begin immediately after a release, the on-call engineer should use the following order of checks:",
+        "1. Compare the incident start time with the latest deployment timestamp.\n2. Check Kubernetes deployment and pod status for `checkout-api`.\n3. Inspect readiness-probe failures before restarting pods. A pod that fails readiness must not receive production traffic.\n4. Review the latest checkout-api application logs for startup, dependency, or configuration errors.\n5. Verify that required environment variables and secrets are present in the new deployment.\n6. Check connectivity from checkout-api to the Payment Gateway and Orders database.\n7. If the new release is strongly correlated with the incident and the error rate remains above 5% for five minutes, roll back to the last known healthy image using the approved deployment rollback procedure.",
+        "Do not delete pods repeatedly as a first response. Preserve logs and events needed for diagnosis.\n\n## Escalation\nEscalate to the platform team when the load balancer cannot reach healthy checkout-api pods even though readiness checks are passing. Escalate to the database team when connection-pool errors continue after application rollback.",
+        "After rollback, verify readiness, error rate, latency, and at least one business-level health check. Keep the incident open until metrics remain stable for 15 minutes.",
+        "## Response procedure\n1. Confirm whether traffic volume increased abnormally.\n2. Compare CPU usage across replicas. One hot replica can indicate a stuck worker or uneven traffic distribution.\n3. Check application latency, request rate, error rate, and queue depth before scaling.\n4. Inspect recent deployments and feature-flag changes.\n5. Review logs for retry storms, timeout loops, serialization errors, or unusually expensive requests.\n6. If the service is healthy but capacity is insufficient, scale replicas according to the approved production autoscaling limit.\n7. If high CPU began directly after a deployment and customer impact is increasing, use the rollback procedure rather than continuing to scale a faulty release."
+      ],
+      "retrieval_status": "documents_available",
+      "scores": {
+        "faithfulness": 0.7,
+        "answer_relevancy": 0.8584741917139366,
+        "context_precision": 0.9999999999666667,
+        "context_recall": 1.0
+      },
+      "metric_errors": {},
+      "metric_skips": {},
+      "context_counts": {
+        "answer_contexts": 3,
+        "retrieval_contexts": 5
+      },
+      "latency_seconds": 146.098,
+      "sources": [
+        {
+          "type": "internal",
+          "title": "checkout-api-runbook.md",
+          "source": "D:\\Projects\\CloudOps Sentinel Enterprise Incident Response Self RAG Copilot\\documents\\checkout-api-runbook.md",
+          "url": null,
+          "page": null
+        }
+      ]
+    },
+    {
+      "id": "CO006",
+      "question": "When should the database team be involved during a checkout incident?",
+      "status": "completed",
+      "route": "Private Runbooks",
+      "used_web_search": false,
+      "support_status": "fully_supported",
+      "usefulness": "useful",
+      "answer": "**When to involve the database team**\n\n- **Escalate to the database team** **only after** you have rolled back the checkout‑API deployment and **connection‑pool errors are still occurring** (e.g., repeated “cannot acquire connection”, “pool exhausted”, or similar database‑connectivity messages).  \n\n**Why this timing matters**\n\n- The runbook directs the on‑call engineer to first verify deployment health, readiness probes, and application logs, then roll back the release if the error rate stays high.  \n- If the problem persists **after the rollback**, it indicates the issue is likely in the Orders PostgreSQL database (e.g., connection‑pool exhaustion, authentication, network, or resource limits), and the database team’s expertise is required.\n\n**Quick checklist before escalation**\n\n1. Confirm the rollback was completed successfully.  \n2. Verify that the checkout‑API pods are healthy and passing readiness checks.  \n3. Look for persistent connection‑pool errors in the checkout‑API logs.  \n4. Ensure you have preserved the relevant pod logs and events (do **not** delete pods repeatedly).  \n\nOnce those conditions are met, open the incident with the database team, attaching the saved logs and any observed error messages.",
+      "answer_contexts": [
+        "# Checkout API Production Runbook\n\n## Service overview\nThe Checkout API receives checkout requests from the web application and communicates with the Payment Gateway, Inventory Service, Redis session cache, and PostgreSQL Orders database. Production traffic enters through the public load balancer and is forwarded to the checkout-api Kubernetes deployment.\n\n## 502 errors after a deployment\nWhen 502 responses begin immediately after a release, the on-call engineer should use the following order of checks:",
+        "Do not delete pods repeatedly as a first response. Preserve logs and events needed for diagnosis.\n\n## Escalation\nEscalate to the platform team when the load balancer cannot reach healthy checkout-api pods even though readiness checks are passing. Escalate to the database team when connection-pool errors continue after application rollback.",
+        "1. Compare the incident start time with the latest deployment timestamp.\n2. Check Kubernetes deployment and pod status for `checkout-api`.\n3. Inspect readiness-probe failures before restarting pods. A pod that fails readiness must not receive production traffic.\n4. Review the latest checkout-api application logs for startup, dependency, or configuration errors.\n5. Verify that required environment variables and secrets are present in the new deployment.\n6. Check connectivity from checkout-api to the Payment Gateway and Orders database.\n7. If the new release is strongly correlated with the incident and the error rate remains above 5% for five minutes, roll back to the last known healthy image using the approved deployment rollback procedure."
+      ],
+      "retrieval_contexts": [
+        "After rollback, verify readiness, error rate, latency, and at least one business-level health check. Keep the incident open until metrics remain stable for 15 minutes.",
+        "# Checkout API Production Runbook\n\n## Service overview\nThe Checkout API receives checkout requests from the web application and communicates with the Payment Gateway, Inventory Service, Redis session cache, and PostgreSQL Orders database. Production traffic enters through the public load balancer and is forwarded to the checkout-api Kubernetes deployment.\n\n## 502 errors after a deployment\nWhen 502 responses begin immediately after a release, the on-call engineer should use the following order of checks:",
+        "Do not delete pods repeatedly as a first response. Preserve logs and events needed for diagnosis.\n\n## Escalation\nEscalate to the platform team when the load balancer cannot reach healthy checkout-api pods even though readiness checks are passing. Escalate to the database team when connection-pool errors continue after application rollback.",
+        "1. Compare the incident start time with the latest deployment timestamp.\n2. Check Kubernetes deployment and pod status for `checkout-api`.\n3. Inspect readiness-probe failures before restarting pods. A pod that fails readiness must not receive production traffic.\n4. Review the latest checkout-api application logs for startup, dependency, or configuration errors.\n5. Verify that required environment variables and secrets are present in the new deployment.\n6. Check connectivity from checkout-api to the Payment Gateway and Orders database.\n7. If the new release is strongly correlated with the incident and the error rate remains above 5% for five minutes, roll back to the last known healthy image using the approved deployment rollback procedure.",
+        "# Production Deployment Rollback SOP\n\nA rollback is appropriate when a newly deployed version is strongly correlated with a customer-impacting regression and recovery through a safe configuration change is not faster.\n\n## Pre-rollback checks\n- Confirm the currently deployed image/version and the last known healthy version.\n- Capture relevant application logs, Kubernetes events, and dashboard screenshots.\n- Announce the rollback in the incident channel.\n- Verify that database migrations are backward-compatible before rolling back application code.\n\n## Rollback\nUse the deployment platform's approved rollback action to restore the last known healthy application image. Do not manually edit production containers."
+      ],
+      "retrieval_status": "documents_available",
+      "scores": {
+        "faithfulness": 0.45454545454545453,
+        "answer_relevancy": 0.6785088813554675,
+        "context_precision": 0.4166666666458333,
+        "context_recall": 1.0
+      },
+      "metric_errors": {},
+      "metric_skips": {},
+      "context_counts": {
+        "answer_contexts": 3,
+        "retrieval_contexts": 5
+      },
+      "latency_seconds": 154.177,
+      "sources": [
+        {
+          "type": "internal",
+          "title": "checkout-api-runbook.md",
+          "source": "D:\\Projects\\CloudOps Sentinel Enterprise Incident Response Self RAG Copilot\\documents\\checkout-api-runbook.md",
+          "url": null,
+          "page": null
+        }
+      ]
+    },
+    {
+      "id": "CO007",
+      "question": "What CPU threshold triggers the payments service high CPU runbook?",
+      "status": "completed",
+      "route": "Private Runbooks",
+      "used_web_search": false,
+      "support_status": "fully_supported",
+      "usefulness": "useful",
+      "answer": "The runbook is triggered when **average CPU utilization for the payments service exceeds 85 % for a continuous 10‑minute period** (or when latency spikes together with CPU saturation).",
+      "answer_contexts": [
+        "# Payments Service High CPU Runbook\n\n## Trigger\nStart this procedure when average CPU utilization for the payments service remains above 85% for 10 minutes or when latency rises together with CPU saturation."
+      ],
+      "retrieval_contexts": [
+        "# Payments Service High CPU Runbook\n\n## Trigger\nStart this procedure when average CPU utilization for the payments service remains above 85% for 10 minutes or when latency rises together with CPU saturation.",
+        "## Response procedure\n1. Confirm whether traffic volume increased abnormally.\n2. Compare CPU usage across replicas. One hot replica can indicate a stuck worker or uneven traffic distribution.\n3. Check application latency, request rate, error rate, and queue depth before scaling.\n4. Inspect recent deployments and feature-flag changes.\n5. Review logs for retry storms, timeout loops, serialization errors, or unusually expensive requests.\n6. If the service is healthy but capacity is insufficient, scale replicas according to the approved production autoscaling limit.\n7. If high CPU began directly after a deployment and customer impact is increasing, use the rollback procedure rather than continuing to scale a faulty release.",
+        "## Safety note\nDo not disable CPU limits or remove production resource controls during an incident without platform-team approval.",
+        "# Checkout API Production Runbook\n\n## Service overview\nThe Checkout API receives checkout requests from the web application and communicates with the Payment Gateway, Inventory Service, Redis session cache, and PostgreSQL Orders database. Production traffic enters through the public load balancer and is forwarded to the checkout-api Kubernetes deployment.\n\n## 502 errors after a deployment\nWhen 502 responses begin immediately after a release, the on-call engineer should use the following order of checks:",
+        "1. Compare the incident start time with the latest deployment timestamp.\n2. Check Kubernetes deployment and pod status for `checkout-api`.\n3. Inspect readiness-probe failures before restarting pods. A pod that fails readiness must not receive production traffic.\n4. Review the latest checkout-api application logs for startup, dependency, or configuration errors.\n5. Verify that required environment variables and secrets are present in the new deployment.\n6. Check connectivity from checkout-api to the Payment Gateway and Orders database.\n7. If the new release is strongly correlated with the incident and the error rate remains above 5% for five minutes, roll back to the last known healthy image using the approved deployment rollback procedure."
+      ],
+      "retrieval_status": "documents_available",
+      "scores": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.6565956151170976,
+        "context_precision": 0.9999999999,
+        "context_recall": 1.0
+      },
+      "metric_errors": {},
+      "metric_skips": {},
+      "context_counts": {
+        "answer_contexts": 1,
+        "retrieval_contexts": 5
+      },
+      "latency_seconds": 96.146,
+      "sources": [
+        {
+          "type": "internal",
+          "title": "payments-high-cpu-runbook.md",
+          "source": "D:\\Projects\\CloudOps Sentinel Enterprise Incident Response Self RAG Copilot\\documents\\payments-high-cpu-runbook.md",
+          "url": null,
+          "page": null
+        }
+      ]
+    },
+    {
+      "id": "CO008",
+      "question": "How can engineers identify an uneven traffic distribution across payments replicas?",
+      "status": "completed",
+      "route": "Private Runbooks",
+      "used_web_search": false,
+      "support_status": "fully_supported",
+      "usefulness": "useful",
+      "answer": "**Identifying uneven traffic distribution across payments replicas**\n\n1. **Confirm overall traffic level** – Verify whether the total request volume has risen unexpectedly. An overall spike can mask distribution issues, so isolate the “traffic‑increase” factor first.  \n\n2. **Compare per‑replica CPU usage** – Pull the CPU metric for each payments replica.  \n   *If one replica shows significantly higher CPU* (a “hot” replica) while the others remain normal, this is a strong indicator of uneven traffic routing or a stuck worker on that replica.  \n\n3. **Correlate with other health signals** – While reviewing CPU, also glance at:  \n   * Application latency  \n   * Request rate per replica  \n   * Error rate per replica  \n   * Queue depth per replica  \n\n   Discrepancies (e.g., higher latency or error spikes on the hot replica) reinforce the uneven‑distribution diagnosis.  \n\n4. **Check recent changes** – Look at the most recent deployments, feature‑flag toggles, or configuration updates that could have altered load‑balancing behavior.  \n\n5. **Review logs for routing anomalies** – Search logs for patterns such as retry storms, timeout loops, or serialization errors that might cause a single replica to receive a disproportionate share of traffic.  \n\n**Caution:**  \n- If the service appears healthy but capacity is insufficient, scaling should respect the approved production autoscaling limits (step 6 of the runbook).  \n- If the high‑CPU condition started immediately after a deployment and customer impact is growing, prefer the rollback procedure rather than scaling a potentially faulty release (step 7).  ",
+      "answer_contexts": [
+        "## Response procedure\n1. Confirm whether traffic volume increased abnormally.\n2. Compare CPU usage across replicas. One hot replica can indicate a stuck worker or uneven traffic distribution.\n3. Check application latency, request rate, error rate, and queue depth before scaling.\n4. Inspect recent deployments and feature-flag changes.\n5. Review logs for retry storms, timeout loops, serialization errors, or unusually expensive requests.\n6. If the service is healthy but capacity is insufficient, scale replicas according to the approved production autoscaling limit.\n7. If high CPU began directly after a deployment and customer impact is increasing, use the rollback procedure rather than continuing to scale a faulty release."
+      ],
+      "retrieval_contexts": [
+        "## Response procedure\n1. Confirm whether traffic volume increased abnormally.\n2. Compare CPU usage across replicas. One hot replica can indicate a stuck worker or uneven traffic distribution.\n3. Check application latency, request rate, error rate, and queue depth before scaling.\n4. Inspect recent deployments and feature-flag changes.\n5. Review logs for retry storms, timeout loops, serialization errors, or unusually expensive requests.\n6. If the service is healthy but capacity is insufficient, scale replicas according to the approved production autoscaling limit.\n7. If high CPU began directly after a deployment and customer impact is increasing, use the rollback procedure rather than continuing to scale a faulty release.",
+        "# Checkout API Production Runbook\n\n## Service overview\nThe Checkout API receives checkout requests from the web application and communicates with the Payment Gateway, Inventory Service, Redis session cache, and PostgreSQL Orders database. Production traffic enters through the public load balancer and is forwarded to the checkout-api Kubernetes deployment.\n\n## 502 errors after a deployment\nWhen 502 responses begin immediately after a release, the on-call engineer should use the following order of checks:",
+        "# Payments Service High CPU Runbook\n\n## Trigger\nStart this procedure when average CPU utilization for the payments service remains above 85% for 10 minutes or when latency rises together with CPU saturation.",
+        "1. Compare the incident start time with the latest deployment timestamp.\n2. Check Kubernetes deployment and pod status for `checkout-api`.\n3. Inspect readiness-probe failures before restarting pods. A pod that fails readiness must not receive production traffic.\n4. Review the latest checkout-api application logs for startup, dependency, or configuration errors.\n5. Verify that required environment variables and secrets are present in the new deployment.\n6. Check connectivity from checkout-api to the Payment Gateway and Orders database.\n7. If the new release is strongly correlated with the incident and the error rate remains above 5% for five minutes, roll back to the last known healthy image using the approved deployment rollback procedure.",
+        "Do not delete pods repeatedly as a first response. Preserve logs and events needed for diagnosis.\n\n## Escalation\nEscalate to the platform team when the load balancer cannot reach healthy checkout-api pods even though readiness checks are passing. Escalate to the database team when connection-pool errors continue after application rollback."
+      ],
+      "retrieval_status": "documents_available",
+      "scores": {
+        "faithfulness": 0.6,
+        "answer_relevancy": 0.962425559052258,
+        "context_precision": 0.9999999999,
+        "context_recall": 1.0
+      },
+      "metric_errors": {},
+      "metric_skips": {},
+      "context_counts": {
+        "answer_contexts": 1,
+        "retrieval_contexts": 5
+      },
+      "latency_seconds": 159.473,
+      "sources": [
+        {
+          "type": "internal",
+          "title": "payments-high-cpu-runbook.md",
+          "source": "D:\\Projects\\CloudOps Sentinel Enterprise Incident Response Self RAG Copilot\\documents\\payments-high-cpu-runbook.md",
+          "url": null,
+          "page": null
+        }
+      ]
+    },
+    {
+      "id": "CO009",
+      "question": "Which metrics should be checked before scaling the payments service?",
+      "status": "completed",
+      "route": "Private Runbooks",
+      "used_web_search": false,
+      "support_status": "fully_supported",
+      "usefulness": "useful",
+      "answer": "**Metrics to review before you add more replicas to the payments service**\n\n1. **Traffic volume** – verify whether there’s an abnormal spike in incoming requests.  \n2. **CPU usage per replica** – look for a single “hot” replica that may be stuck or receiving uneven traffic.  \n3. **Application latency** – high response times together with CPU saturation are a key signal.  \n4. **Request rate (throughput)** – confirm the number of requests per second the service is handling.  \n5. **Error rate** – watch for rising 5xx/4xx counts that could indicate a problem unrelated to capacity.  \n6. **Queue depth** – check any internal work queues (e.g., message or job queues) for buildup.  \n\nThese metrics are listed in the **payments‑high‑cpu‑runbook** and should be examined first; only if the service is otherwise healthy and capacity is truly insufficient should you proceed with scaling.",
+      "answer_contexts": [
+        "## Response procedure\n1. Confirm whether traffic volume increased abnormally.\n2. Compare CPU usage across replicas. One hot replica can indicate a stuck worker or uneven traffic distribution.\n3. Check application latency, request rate, error rate, and queue depth before scaling.\n4. Inspect recent deployments and feature-flag changes.\n5. Review logs for retry storms, timeout loops, serialization errors, or unusually expensive requests.\n6. If the service is healthy but capacity is insufficient, scale replicas according to the approved production autoscaling limit.\n7. If high CPU began directly after a deployment and customer impact is increasing, use the rollback procedure rather than continuing to scale a faulty release.",
+        "# Payments Service High CPU Runbook\n\n## Trigger\nStart this procedure when average CPU utilization for the payments service remains above 85% for 10 minutes or when latency rises together with CPU saturation."
+      ],
+      "retrieval_contexts": [
+        "## Response procedure\n1. Confirm whether traffic volume increased abnormally.\n2. Compare CPU usage across replicas. One hot replica can indicate a stuck worker or uneven traffic distribution.\n3. Check application latency, request rate, error rate, and queue depth before scaling.\n4. Inspect recent deployments and feature-flag changes.\n5. Review logs for retry storms, timeout loops, serialization errors, or unusually expensive requests.\n6. If the service is healthy but capacity is insufficient, scale replicas according to the approved production autoscaling limit.\n7. If high CPU began directly after a deployment and customer impact is increasing, use the rollback procedure rather than continuing to scale a faulty release.",
+        "# Payments Service High CPU Runbook\n\n## Trigger\nStart this procedure when average CPU utilization for the payments service remains above 85% for 10 minutes or when latency rises together with CPU saturation.",
+        "After rollback, verify readiness, error rate, latency, and at least one business-level health check. Keep the incident open until metrics remain stable for 15 minutes.",
+        "# Checkout API Production Runbook\n\n## Service overview\nThe Checkout API receives checkout requests from the web application and communicates with the Payment Gateway, Inventory Service, Redis session cache, and PostgreSQL Orders database. Production traffic enters through the public load balancer and is forwarded to the checkout-api Kubernetes deployment.\n\n## 502 errors after a deployment\nWhen 502 responses begin immediately after a release, the on-call engineer should use the following order of checks:",
+        "Do not delete pods repeatedly as a first response. Preserve logs and events needed for diagnosis.\n\n## Escalation\nEscalate to the platform team when the load balancer cannot reach healthy checkout-api pods even though readiness checks are passing. Escalate to the database team when connection-pool errors continue after application rollback."
+      ],
+      "retrieval_status": "documents_available",
+      "scores": {
+        "faithfulness": 0.875,
+        "answer_relevancy": 0.7626212165527632,
+        "context_precision": null,
+        "context_recall": null
+      },
+      "metric_errors": {
+        "context_precision": "InstructorRetryException: Error code: 429 - Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kvjgkw33ftbb87qd0kj0nahn` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199572, Requested 3090. Please try again in 19m9.984s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing",
+        "context_recall": "InstructorRetryException: Error code: 429 - Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kvjgkw33ftbb87qd0kj0nahn` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199572, Requested 3845. Please try again in 24m36.144s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing"
+      },
+      "metric_skips": {},
+      "context_counts": {
+        "answer_contexts": 2,
+        "retrieval_contexts": 5
+      },
+      "latency_seconds": 105.988,
+      "sources": [
+        {
+          "type": "internal",
+          "title": "payments-high-cpu-runbook.md",
+          "source": "D:\\Projects\\CloudOps Sentinel Enterprise Incident Response Self RAG Copilot\\documents\\payments-high-cpu-runbook.md",
+          "url": null,
+          "page": null
+        }
+      ]
+    },
+    {
+      "id": "CO010",
+      "question": "What could cause unusually high CPU usage in the payments service?",
+      "status": "failed",
+      "error": "Self-RAG error: RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kecnt4sef9hrke53fes4q955` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199286, Requested 2727. Please try again in 14m29.616s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}",
+      "scores": {},
+      "metric_errors": {},
+      "metric_skips": {},
+      "retrieval_status": "self_rag_failed",
+      "latency_seconds": 5.893
+    },
+    {
+      "id": "CO011",
+      "question": "When should the payments service be scaled?",
+      "status": "failed",
+      "error": "Self-RAG error: RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kecnt4sef9hrke53fes4q955` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199284, Requested 1282. Please try again in 4m4.512s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}",
+      "scores": {},
+      "metric_errors": {},
+      "metric_skips": {},
+      "retrieval_status": "self_rag_failed",
+      "latency_seconds": 0.872
+    },
+    {
+      "id": "CO012",
+      "question": "Should CPU limits be disabled during a high CPU production incident?",
+      "status": "failed",
+      "error": "Self-RAG error: RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kecnt4sef9hrke53fes4q955` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199271, Requested 2092. Please try again in 9m48.816s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}",
+      "scores": {},
+      "metric_errors": {},
+      "metric_skips": {},
+      "retrieval_status": "self_rag_failed",
+      "latency_seconds": 5.518
+    },
+    {
+      "id": "CO013",
+      "question": "What information should be captured before performing a deployment rollback?",
+      "status": "failed",
+      "error": "Self-RAG error: RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kecnt4sef9hrke53fes4q955` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199258, Requested 2725. Please try again in 14m16.656s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}",
+      "scores": {},
+      "metric_errors": {},
+      "metric_skips": {},
+      "retrieval_status": "self_rag_failed",
+      "latency_seconds": 5.883
+    },
+    {
+      "id": "CO014",
+      "question": "What should be checked before rolling back application code when database migrations are involved?",
+      "status": "failed",
+      "error": "Self-RAG error: RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kecnt4sef9hrke53fes4q955` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199256, Requested 2727. Please try again in 14m16.656s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}",
+      "scores": {},
+      "metric_errors": {},
+      "metric_skips": {},
+      "retrieval_status": "self_rag_failed",
+      "latency_seconds": 0.923
+    },
+    {
+      "id": "CO015",
+      "question": "How long should metrics remain stable after a deployment rollback?",
+      "status": "failed",
+      "error": "Self-RAG error: RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kecnt4sef9hrke53fes4q955` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199241, Requested 2725. Please try again in 14m9.312s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}",
+      "scores": {},
+      "metric_errors": {},
+      "metric_skips": {},
+      "retrieval_status": "self_rag_failed",
+      "latency_seconds": 6.211
+    },
+    {
+      "id": "CO016",
+      "question": "What is the approved rollback method for a production application?",
+      "status": "failed",
+      "error": "Self-RAG error: RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kecnt4sef9hrke53fes4q955` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199227, Requested 1287. Please try again in 3m42.047999999s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}",
+      "scores": {},
+      "metric_errors": {},
+      "metric_skips": {},
+      "retrieval_status": "self_rag_failed",
+      "latency_seconds": 6.165
+    },
+    {
+      "id": "CO017",
+      "question": "What should be announced before initiating a production rollback?",
+      "status": "failed",
+      "error": "Self-RAG error: RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kecnt4sef9hrke53fes4q955` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199214, Requested 2723. Please try again in 13m56.783999999s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}",
+      "scores": {},
+      "metric_errors": {},
+      "metric_skips": {},
+      "retrieval_status": "self_rag_failed",
+      "latency_seconds": 5.406
+    },
+    {
+      "id": "CO018",
+      "question": "When is a rollback appropriate for a production regression?",
+      "status": "failed",
+      "error": "Self-RAG error: RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kecnt4sef9hrke53fes4q955` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199203, Requested 2723. Please try again in 13m52.031999999s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}",
+      "scores": {},
+      "metric_errors": {},
+      "metric_skips": {},
+      "retrieval_status": "self_rag_failed",
+      "latency_seconds": 4.845
+    },
+    {
+      "id": "CO019",
+      "question": "What checks should be performed after restoring the last known healthy application image?",
+      "status": "failed",
+      "error": "Self-RAG error: RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kecnt4sef9hrke53fes4q955` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199201, Requested 2726. Please try again in 13m52.464s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}",
+      "scores": {},
+      "metric_errors": {},
+      "metric_skips": {},
+      "retrieval_status": "self_rag_failed",
+      "latency_seconds": 0.835
+    },
+    {
+      "id": "CO020",
+      "question": "Which procedure should be followed when a deployment causes increasing customer impact?",
+      "status": "failed",
+      "error": "Self-RAG error: RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kecnt4sef9hrke53fes4q955` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199186, Requested 2094. Please try again in 9m12.96s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}",
+      "scores": {},
+      "metric_errors": {},
+      "metric_skips": {},
+      "retrieval_status": "self_rag_failed",
+      "latency_seconds": 6.553
+    }
+  ]
+}

@@ -1,0 +1,1089 @@
+{
+    "benchmark_name": "CloudOps Sentinel Retrieval Benchmark",
+    "generated_at": "2026-12-09T18:51:26.954657+00:00",
+    "dataset_total_cases": 20,
+    "retrieval_test_cases": 20,
+    "successful_cases": 20,
+    "failed_cases": 0,
+    "chunk_retrieval_k": 15,
+    "document_level_k": 3,
+    "aggregate_metrics": {
+        "precision_at_k": 0.35,
+        "recall_at_k": 1.0,
+        "mrr": 0.975,
+        "hit_rate_at_k": 1.0
+    },
+    "average_retrieval_latency_ms": 4289.61,
+    "results": [
+        {
+            "id": "CO001",
+            "category": "internal_retrieval",
+            "question": "Our checkout API started returning 502 errors immediately after deployment. What should the on-call engineer investigate first?",
+            "expected_documents": [
+                "checkout-api-runbook.md"
+            ],
+            "retrieved_documents": [
+                "checkout-api-runbook.md",
+                "payments-high-cpu-runbook.md",
+                "deployment-rollback-sop.md"
+            ],
+            "retrieval_scores": [
+                {
+                    "document_name": "checkout-api-runbook.md",
+                    "score": 0.622970879,
+                    "metadata": {
+                        "chunk_index": 0.0,
+                        "document_name": "checkout-api-runbook.md",
+                        "knowledge_base": "incident-runbooks",
+                        "source": "D:\\Projects\\CloudOps Sentinel Enterprise Incident Response Self RAG Copilot\\documents\\checkout-api-runbook.md",
+                        "title": "checkout-api-runbook.md"
+                    }
+                },
+                {
+                    "document_name": "payments-high-cpu-runbook.md",
+                    "score": 0.398136377,
+                    "metadata": {
+                        "chunk_index": 1.0,
+                        "document_name": "payments-high-cpu-runbook.md",
+                        "knowledge_base": "incident-runbooks",
+                        "source": "D:\\Projects\\CloudOps Sentinel Enterprise Incident Response Self RAG Copilot\\documents\\payments-high-cpu-runbook.md",
+                        "title": "payments-high-cpu-runbook.md"
+                    }
+                },
+                {
+                    "document_name": "deployment-rollback-sop.md",
+                    "score": 0.360776752,
+                    "metadata": {
+                        "chunk_index": 1.0,
+                        "document_name": "deployment-rollback-sop.md",
+                        "knowledge_base": "incident-runbooks",
+                        "source": "D:\\Projects\\CloudOps Sentinel Enterprise Incident Response Self RAG Copilot\\documents\\deployment-rollback-sop.md",
+                        "title": "deployment-rollback-sop.md"
+                    }
+                }
+            ],
+            "retrieval_latency_ms": 17755.55,
+            "precision_at_k": 0.3333,
+            "recall_at_k": 1.0,
+            "mrr": 1.0,
+            "hit_rate_at_k": 1.0
+        },
+        {
+            "id": "CO002",
+            "category": "internal_retrieval",
+            "question": "What should be checked if checkout-api pods are failing readiness probes?",
+            "expected_documents": [
+                "checkout-api-runbook.md"
+            ],
+            "retrieved_documents": [
+                "checkout-api-runbook.md",
+                "payments-high-cpu-runbook.md",
+                "deployment-rollback-sop.md"
+            ],
+            "retrieval_scores": [
+                {
+                    "document_name": "checkout-api-runbook.md",
+                    "score": 0.756345749,
+                    "metadata": {
+                        "chunk_index": 1.0,
+                        "document_name": "checkout-api-runbook.md",
+                        "knowledge_base": "incident-runbooks",
+                        "source": "D:\\Projects\\CloudOps Sentinel Enterprise Incident Response Self RAG Copilot\\documents\\checkout-api-runbook.md",
+                        "title": "checkout-api-runbook.md"
+                    }
+                },
+                {
+                    "document_name": "payments-high-cpu-runbook.md",
+                    "score": 0.376501799,
+                    "metadata": {
+                        "chunk_index": 1.0,
+                        "document_name": "payments-high-cpu-runbook.md",
+                        "knowledge_base": "incident-runbooks",
+                        "source": "D:\\Projects\\CloudOps Sentinel Enterprise Incident Response Self RAG Copilot\\documents\\payments-high-cpu-runbook.md",
+                        "title": "payments-high-cpu-runbook.md"
+                    }
+                },
+                {
+                    "document_name": "deployment-rollback-sop.md",
+                    "score": 0.375863671,
+                    "metadata": {
+                        "chunk_index": 1.0,
+                        "document_name": "deployment-rollback-sop.md",
+                        "knowledge_base": "incident-runbooks",
+                        "source": "D:\\Projects\\CloudOps Sentinel Enterprise Incident Response Self RAG Copilot\\documents\\deployment-rollback-sop.md",
+                        "title": "deployment-rollback-sop.md"
+                    }
+                }
+            ],
+            "retrieval_latency_ms": 4209.39,
+            "precision_at_k": 0.3333,
+            "recall_at_k": 1.0,
+            "mrr": 1.0,
+            "hit_rate_at_k": 1.0
+        },
+        {
+            "id": "CO003",
+            "category": "internal_retrieval",
+            "question": "Which dependencies does the Checkout API communicate with?",
+            "expected_documents": [
+                "checkout-api-runbook.md"
+            ],
+            "retrieved_documents": [
+                "checkout-api-runbook.md",
+                "payments-high-cpu-runbook.md",
+                "deployment-rollback-sop.md"
+            ],
+            "retrieval_scores": [
+                {
+                    "document_name": "checkout-api-runbook.md",
+                    "score": 0.510287941,
+                    "metadata": {
+                        "chunk_index": 0.0,
+                        "document_name": "checkout-api-runbook.md",
+                        "knowledge_base": "incident-runbooks",
+                        "source": "D:\\Projects\\CloudOps Sentinel Enterprise Incident Response Self RAG Copilot\\documents\\checkout-api-runbook.md",
+                        "title": "checkout-api-runbook.md"
+                    }
+                },
+                {
+                    "document_name": "payments-high-cpu-runbook.md",
+                    "score": 0.120018587,
+                    "metadata": {
+                        "chunk_index": 0.0,
+                        "document_name": "payments-high-cpu-runbook.md",
+                        "knowledge_base": "incident-runbooks",
+                        "source": "D:\\Projects\\CloudOps Sentinel Enterprise Incident Response Self RAG Copilot\\documents\\payments-high-cpu-runbook.md",
+                        "title": "payments-high-cpu-runbook.md"
+                    }
+                },
+                {
+                    "document_name": "deployment-rollback-sop.md",
+                    "score": 0.119341798,
+                    "metadata": {
+                        "chunk_index": 1.0,
+                        "document_name": "deployment-rollback-sop.md",
+                        "knowledge_base": "incident-runbooks",
+                        "source": "D:\\Projects\\CloudOps Sentinel Enterprise Incident Response Self RAG Copilot\\documents\\deployment-rollback-sop.md",
+                        "title": "deployment-rollback-sop.md"
+                    }
+                }
+            ],
+            "retrieval_latency_ms": 3821.73,
+            "precision_at_k": 0.3333,
+            "recall_at_k": 1.0,
+            "mrr": 1.0,
+            "hit_rate_at_k": 1.0
+        },
+        {
+            "id": "CO004",
+            "category": "internal_retrieval",
+            "question": "When should the checkout API deployment be rolled back after 502 errors?",
+            "expected_documents": [
+                "checkout-api-runbook.md"
+            ],
+            "retrieved_documents": [
+                "checkout-api-runbook.md",
+                "deployment-rollback-sop.md",
+                "payments-high-cpu-runbook.md"
+            ],
+            "retrieval_scores": [
+                {
+                    "document_name": "checkout-api-runbook.md",
+                    "score": 0.545576096,
+                    "metadata": {
+                        "chunk_index": 0.0,
+                        "document_name": "checkout-api-runbook.md",
+                        "knowledge_base": "incident-runbooks",
+                        "source": "D:\\Projects\\CloudOps Sentinel Enterprise Incident Response Self RAG Copilot\\documents\\checkout-api-runbook.md",
+                        "title": "checkout-api-runbook.md"
+                    }
+                },
+                {
+                    "document_name": "deployment-rollback-sop.md",
+                    "score": 0.459795535,
+                    "metadata": {
+                        "chunk_index": 1.0,
+                        "document_name": "deployment-rollback-sop.md",
+                        "knowledge_base": "incident-runbooks",
+                        "source": "D:\\Projects\\CloudOps Sentinel Enterprise Incident Response Self RAG Copilot\\documents\\deployment-rollback-sop.md",
+                        "title": "deployment-rollback-sop.md"
+                    }
+                },
+                {
+                    "document_name": "payments-high-cpu-runbook.md",
+                    "score": 0.367293894,
+                    "metadata": {
+                        "chunk_index": 1.0,
+                        "document_name": "payments-high-cpu-runbook.md",
+                        "knowledge_base": "incident-runbooks",
+                        "source": "D:\\Projects\\CloudOps Sentinel Enterprise Incident Response Self RAG Copilot\\documents\\payments-high-cpu-runbook.md",
+                        "title": "payments-high-cpu-runbook.md"
+                    }
+                }
+            ],
+            "retrieval_latency_ms": 3434.45,
+            "precision_at_k": 0.3333,
+            "recall_at_k": 1.0,
+            "mrr": 1.0,
+            "hit_rate_at_k": 1.0
+        },
+        {
+            "id": "CO005",
+            "category": "internal_retrieval",
+            "question": "What should engineers verify when checkout-api cannot connect to the Payment Gateway?",
+            "expected_documents": [
+                "checkout-api-runbook.md"
+            ],
+            "retrieved_documents": [
+                "checkout-api-runbook.md",
+                "deployment-rollback-sop.md",
+                "payments-high-cpu-runbook.md"
+            ],
+            "retrieval_scores": [
+                {
+                    "document_name": "checkout-api-runbook.md",
+                    "score": 0.47499615,
+                    "metadata": {
+                        "chunk_index": 0.0,
+                        "document_name": "checkout-api-runbook.md",
+                        "knowledge_base": "incident-runbooks",
+                        "source": "D:\\Projects\\CloudOps Sentinel Enterprise Incident Response Self RAG Copilot\\documents\\checkout-api-runbook.md",
+                        "title": "checkout-api-runbook.md"
+                    }
+                },
+                {
+                    "document_name": "deployment-rollback-sop.md",
+                    "score": 0.295921415,
+                    "metadata": {
+                        "chunk_index": 1.0,
+                        "document_name": "deployment-rollback-sop.md",
+                        "knowledge_base": "incident-runbooks",
+                        "source": "D:\\Projects\\CloudOps Sentinel Enterprise Incident Response Self RAG Copilot\\documents\\deployment-rollback-sop.md",
+                        "title": "deployment-rollback-sop.md"
+                    }
+                },
+                {
+                    "document_name": "payments-high-cpu-runbook.md",
+                    "score": 0.247371241,
+                    "metadata": {
+                        "chunk_index": 1.0,
+                        "document_name": "payments-high-cpu-runbook.md",
+                        "knowledge_base": "incident-runbooks",
+                        "source": "D:\\Projects\\CloudOps Sentinel Enterprise Incident Response Self RAG Copilot\\documents\\payments-high-cpu-runbook.md",
+                        "title": "payments-high-cpu-runbook.md"
+                    }
+                }
+            ],
+            "retrieval_latency_ms": 3455.17,
+            "precision_at_k": 0.3333,
+            "recall_at_k": 1.0,
+            "mrr": 1.0,
+            "hit_rate_at_k": 1.0
+        },
+        {
+            "id": "CO006",
+            "category": "internal_retrieval",
+            "question": "When should the database team be involved during a checkout incident?",
+            "expected_documents": [
+                "checkout-api-runbook.md"
+            ],
+            "retrieved_documents": [
+                "deployment-rollback-sop.md",
+                "checkout-api-runbook.md",
+                "payments-high-cpu-runbook.md"
+            ],
+            "retrieval_scores": [
+                {
+                    "document_name": "deployment-rollback-sop.md",
+                    "score": 0.475414217,
+                    "metadata": {
+                        "chunk_index": 1.0,
+                        "document_name": "deployment-rollback-sop.md",
+                        "knowledge_base": "incident-runbooks",
+                        "source": "D:\\Projects\\CloudOps Sentinel Enterprise Incident Response Self RAG Copilot\\documents\\deployment-rollback-sop.md",
+                        "title": "deployment-rollback-sop.md"
+                    }
+                },
+                {
+                    "document_name": "checkout-api-runbook.md",
+                    "score": 0.362146139,
+                    "metadata": {
+                        "chunk_index": 0.0,
+                        "document_name": "checkout-api-runbook.md",
+                        "knowledge_base": "incident-runbooks",
+                        "source": "D:\\Projects\\CloudOps Sentinel Enterprise Incident Response Self RAG Copilot\\documents\\checkout-api-runbook.md",
+                        "title": "checkout-api-runbook.md"
+                    }
+                },
+                {
+                    "document_name": "payments-high-cpu-runbook.md",
+                    "score": 0.25104937,
+                    "metadata": {
+                        "chunk_index": 1.0,
+                        "document_name": "payments-high-cpu-runbook.md",
+                        "knowledge_base": "incident-runbooks",
+                        "source": "D:\\Projects\\CloudOps Sentinel Enterprise Incident Response Self RAG Copilot\\documents\\payments-high-cpu-runbook.md",
+                        "title": "payments-high-cpu-runbook.md"
+                    }
+                }
+            ],
+            "retrieval_latency_ms": 3621.36,
+            "precision_at_k": 0.3333,
+            "recall_at_k": 1.0,
+            "mrr": 0.5,
+            "hit_rate_at_k": 1.0
+        },
+        {
+            "id": "CO007",
+            "category": "internal_retrieval",
+            "question": "What CPU threshold triggers the payments service high CPU runbook?",
+            "expected_documents": [
+                "payments-high-cpu-runbook.md"
+            ],
+            "retrieved_documents": [
+                "payments-high-cpu-runbook.md",
+                "checkout-api-runbook.md",
+                "deployment-rollback-sop.md"
+            ],
+            "retrieval_scores": [
+                {
+                    "document_name": "payments-high-cpu-runbook.md",
+                    "score": 0.807777226,
+                    "metadata": {
+                        "chunk_index": 0.0,
+                        "document_name": "payments-high-cpu-runbook.md",
+                        "knowledge_base": "incident-runbooks",
+                        "source": "D:\\Projects\\CloudOps Sentinel Enterprise Incident Response Self RAG Copilot\\documents\\payments-high-cpu-runbook.md",
+                        "title": "payments-high-cpu-runbook.md"
+                    }
+                },
+                {
+                    "document_name": "checkout-api-runbook.md",
+                    "score": 0.277270377,
+                    "metadata": {
+                        "chunk_index": 0.0,
+                        "document_name": "checkout-api-runbook.md",
+                        "knowledge_base": "incident-runbooks",
+                        "source": "D:\\Projects\\CloudOps Sentinel Enterprise Incident Response Self RAG Copilot\\documents\\checkout-api-runbook.md",
+                        "title": "checkout-api-runbook.md"
+                    }
+                },
+                {
+                    "document_name": "deployment-rollback-sop.md",
+                    "score": 0.171799213,
+                    "metadata": {
+                        "chunk_index": 1.0,
+                        "document_name": "deployment-rollback-sop.md",
+                        "knowledge_base": "incident-runbooks",
+                        "source": "D:\\Projects\\CloudOps Sentinel Enterprise Incident Response Self RAG Copilot\\documents\\deployment-rollback-sop.md",
+                        "title": "deployment-rollback-sop.md"
+                    }
+                }
+            ],
+            "retrieval_latency_ms": 2624.28,
+            "precision_at_k": 0.3333,
+            "recall_at_k": 1.0,
+            "mrr": 1.0,
+            "hit_rate_at_k": 1.0
+        },
+        {
+            "id": "CO008",
+            "category": "internal_retrieval",
+            "question": "How can engineers identify an uneven traffic distribution across payments replicas?",
+            "expected_documents": [
+                "payments-high-cpu-runbook.md"
+            ],
+            "retrieved_documents": [
+                "payments-high-cpu-runbook.md",
+                "checkout-api-runbook.md",
+                "deployment-rollback-sop.md"
+            ],
+            "retrieval_scores": [
+                {
+                    "document_name": "payments-high-cpu-runbook.md",
+                    "score": 0.455084026,
+                    "metadata": {
+                        "chunk_index": 1.0,
+                        "document_name": "payments-high-cpu-runbook.md",
+                        "knowledge_base": "incident-runbooks",
+                        "source": "D:\\Projects\\CloudOps Sentinel Enterprise Incident Response Self RAG Copilot\\documents\\payments-high-cpu-runbook.md",
+                        "title": "payments-high-cpu-runbook.md"
+                    }
+                },
+                {
+                    "document_name": "checkout-api-runbook.md",
+                    "score": 0.261875898,
+                    "metadata": {
+                        "chunk_index": 0.0,
+                        "document_name": "checkout-api-runbook.md",
+                        "knowledge_base": "incident-runbooks",
+                        "source": "D:\\Projects\\CloudOps Sentinel Enterprise Incident Response Self RAG Copilot\\documents\\checkout-api-runbook.md",
+                        "title": "checkout-api-runbook.md"
+                    }
+                },
+                {
+                    "document_name": "deployment-rollback-sop.md",
+                    "score": 0.0803836063,
+                    "metadata": {
+                        "chunk_index": 0.0,
+                        "document_name": "deployment-rollback-sop.md",
+                        "knowledge_base": "incident-runbooks",
+                        "source": "D:\\Projects\\CloudOps Sentinel Enterprise Incident Response Self RAG Copilot\\documents\\deployment-rollback-sop.md",
+                        "title": "deployment-rollback-sop.md"
+                    }
+                }
+            ],
+            "retrieval_latency_ms": 3938.91,
+            "precision_at_k": 0.3333,
+            "recall_at_k": 1.0,
+            "mrr": 1.0,
+            "hit_rate_at_k": 1.0
+        },
+        {
+            "id": "CO009",
+            "category": "internal_retrieval",
+            "question": "Which metrics should be checked before scaling the payments service?",
+            "expected_documents": [
+                "payments-high-cpu-runbook.md"
+            ],
+            "retrieved_documents": [
+                "payments-high-cpu-runbook.md",
+                "deployment-rollback-sop.md",
+                "checkout-api-runbook.md"
+            ],
+            "retrieval_scores": [
+                {
+                    "document_name": "payments-high-cpu-runbook.md",
+                    "score": 0.473685443,
+                    "metadata": {
+                        "chunk_index": 1.0,
+                        "document_name": "payments-high-cpu-runbook.md",
+                        "knowledge_base": "incident-runbooks",
+                        "source": "D:\\Projects\\CloudOps Sentinel Enterprise Incident Response Self RAG Copilot\\documents\\payments-high-cpu-runbook.md",
+                        "title": "payments-high-cpu-runbook.md"
+                    }
+                },
+                {
+                    "document_name": "deployment-rollback-sop.md",
+                    "score": 0.301463664,
+                    "metadata": {
+                        "chunk_index": 1.0,
+                        "document_name": "deployment-rollback-sop.md",
+                        "knowledge_base": "incident-runbooks",
+                        "source": "D:\\Projects\\CloudOps Sentinel Enterprise Incident Response Self RAG Copilot\\documents\\deployment-rollback-sop.md",
+                        "title": "deployment-rollback-sop.md"
+                    }
+                },
+                {
+                    "document_name": "checkout-api-runbook.md",
+                    "score": 0.285483,
+                    "metadata": {
+                        "chunk_index": 0.0,
+                        "document_name": "checkout-api-runbook.md",
+                        "knowledge_base": "incident-runbooks",
+                        "source": "D:\\Projects\\CloudOps Sentinel Enterprise Incident Response Self RAG Copilot\\documents\\checkout-api-runbook.md",
+                        "title": "checkout-api-runbook.md"
+                    }
+                }
+            ],
+            "retrieval_latency_ms": 2965.66,
+            "precision_at_k": 0.3333,
+            "recall_at_k": 1.0,
+            "mrr": 1.0,
+            "hit_rate_at_k": 1.0
+        },
+        {
+            "id": "CO010",
+            "category": "internal_retrieval",
+            "question": "What could cause unusually high CPU usage in the payments service?",
+            "expected_documents": [
+                "payments-high-cpu-runbook.md"
+            ],
+            "retrieved_documents": [
+                "payments-high-cpu-runbook.md",
+                "checkout-api-runbook.md",
+                "deployment-rollback-sop.md"
+            ],
+            "retrieval_scores": [
+                {
+                    "document_name": "payments-high-cpu-runbook.md",
+                    "score": 0.633105218,
+                    "metadata": {
+                        "chunk_index": 0.0,
+                        "document_name": "payments-high-cpu-runbook.md",
+                        "knowledge_base": "incident-runbooks",
+                        "source": "D:\\Projects\\CloudOps Sentinel Enterprise Incident Response Self RAG Copilot\\documents\\payments-high-cpu-runbook.md",
+                        "title": "payments-high-cpu-runbook.md"
+                    }
+                },
+                {
+                    "document_name": "checkout-api-runbook.md",
+                    "score": 0.187784612,
+                    "metadata": {
+                        "chunk_index": 0.0,
+                        "document_name": "checkout-api-runbook.md",
+                        "knowledge_base": "incident-runbooks",
+                        "source": "D:\\Projects\\CloudOps Sentinel Enterprise Incident Response Self RAG Copilot\\documents\\checkout-api-runbook.md",
+                        "title": "checkout-api-runbook.md"
+                    }
+                },
+                {
+                    "document_name": "deployment-rollback-sop.md",
+                    "score": 0.0863911137,
+                    "metadata": {
+                        "chunk_index": 1.0,
+                        "document_name": "deployment-rollback-sop.md",
+                        "knowledge_base": "incident-runbooks",
+                        "source": "D:\\Projects\\CloudOps Sentinel Enterprise Incident Response Self RAG Copilot\\documents\\deployment-rollback-sop.md",
+                        "title": "deployment-rollback-sop.md"
+                    }
+                }
+            ],
+            "retrieval_latency_ms": 4098.21,
+            "precision_at_k": 0.3333,
+            "recall_at_k": 1.0,
+            "mrr": 1.0,
+            "hit_rate_at_k": 1.0
+        },
+        {
+            "id": "CO011",
+            "category": "internal_retrieval",
+            "question": "When should the payments service be scaled?",
+            "expected_documents": [
+                "payments-high-cpu-runbook.md"
+            ],
+            "retrieved_documents": [
+                "payments-high-cpu-runbook.md",
+                "checkout-api-runbook.md",
+                "deployment-rollback-sop.md"
+            ],
+            "retrieval_scores": [
+                {
+                    "document_name": "payments-high-cpu-runbook.md",
+                    "score": 0.496597558,
+                    "metadata": {
+                        "chunk_index": 0.0,
+                        "document_name": "payments-high-cpu-runbook.md",
+                        "knowledge_base": "incident-runbooks",
+                        "source": "D:\\Projects\\CloudOps Sentinel Enterprise Incident Response Self RAG Copilot\\documents\\payments-high-cpu-runbook.md",
+                        "title": "payments-high-cpu-runbook.md"
+                    }
+                },
+                {
+                    "document_name": "checkout-api-runbook.md",
+                    "score": 0.287662446,
+                    "metadata": {
+                        "chunk_index": 0.0,
+                        "document_name": "checkout-api-runbook.md",
+                        "knowledge_base": "incident-runbooks",
+                        "source": "D:\\Projects\\CloudOps Sentinel Enterprise Incident Response Self RAG Copilot\\documents\\checkout-api-runbook.md",
+                        "title": "checkout-api-runbook.md"
+                    }
+                },
+                {
+                    "document_name": "deployment-rollback-sop.md",
+                    "score": 0.235178426,
+                    "metadata": {
+                        "chunk_index": 1.0,
+                        "document_name": "deployment-rollback-sop.md",
+                        "knowledge_base": "incident-runbooks",
+                        "source": "D:\\Projects\\CloudOps Sentinel Enterprise Incident Response Self RAG Copilot\\documents\\deployment-rollback-sop.md",
+                        "title": "deployment-rollback-sop.md"
+                    }
+                }
+            ],
+            "retrieval_latency_ms": 3217.95,
+            "precision_at_k": 0.3333,
+            "recall_at_k": 1.0,
+            "mrr": 1.0,
+            "hit_rate_at_k": 1.0
+        },
+        {
+            "id": "CO012",
+            "category": "internal_retrieval",
+            "question": "Should CPU limits be disabled during a high CPU production incident?",
+            "expected_documents": [
+                "payments-high-cpu-runbook.md"
+            ],
+            "retrieved_documents": [
+                "payments-high-cpu-runbook.md",
+                "deployment-rollback-sop.md",
+                "checkout-api-runbook.md"
+            ],
+            "retrieval_scores": [
+                {
+                    "document_name": "payments-high-cpu-runbook.md",
+                    "score": 0.653816581,
+                    "metadata": {
+                        "chunk_index": 2.0,
+                        "document_name": "payments-high-cpu-runbook.md",
+                        "knowledge_base": "incident-runbooks",
+                        "source": "D:\\Projects\\CloudOps Sentinel Enterprise Incident Response Self RAG Copilot\\documents\\payments-high-cpu-runbook.md",
+                        "title": "payments-high-cpu-runbook.md"
+                    }
+                },
+                {
+                    "document_name": "deployment-rollback-sop.md",
+                    "score": 0.190136924,
+                    "metadata": {
+                        "chunk_index": 1.0,
+                        "document_name": "deployment-rollback-sop.md",
+                        "knowledge_base": "incident-runbooks",
+                        "source": "D:\\Projects\\CloudOps Sentinel Enterprise Incident Response Self RAG Copilot\\documents\\deployment-rollback-sop.md",
+                        "title": "deployment-rollback-sop.md"
+                    }
+                },
+                {
+                    "document_name": "checkout-api-runbook.md",
+                    "score": 0.145965204,
+                    "metadata": {
+                        "chunk_index": 2.0,
+                        "document_name": "checkout-api-runbook.md",
+                        "knowledge_base": "incident-runbooks",
+                        "source": "D:\\Projects\\CloudOps Sentinel Enterprise Incident Response Self RAG Copilot\\documents\\checkout-api-runbook.md",
+                        "title": "checkout-api-runbook.md"
+                    }
+                }
+            ],
+            "retrieval_latency_ms": 3699.78,
+            "precision_at_k": 0.3333,
+            "recall_at_k": 1.0,
+            "mrr": 1.0,
+            "hit_rate_at_k": 1.0
+        },
+        {
+            "id": "CO013",
+            "category": "internal_retrieval",
+            "question": "What information should be captured before performing a deployment rollback?",
+            "expected_documents": [
+                "deployment-rollback-sop.md"
+            ],
+            "retrieved_documents": [
+                "deployment-rollback-sop.md",
+                "checkout-api-runbook.md",
+                "payments-high-cpu-runbook.md"
+            ],
+            "retrieval_scores": [
+                {
+                    "document_name": "deployment-rollback-sop.md",
+                    "score": 0.676784098,
+                    "metadata": {
+                        "chunk_index": 0.0,
+                        "document_name": "deployment-rollback-sop.md",
+                        "knowledge_base": "incident-runbooks",
+                        "source": "D:\\Projects\\CloudOps Sentinel Enterprise Incident Response Self RAG Copilot\\documents\\deployment-rollback-sop.md",
+                        "title": "deployment-rollback-sop.md"
+                    }
+                },
+                {
+                    "document_name": "checkout-api-runbook.md",
+                    "score": 0.403007746,
+                    "metadata": {
+                        "chunk_index": 1.0,
+                        "document_name": "checkout-api-runbook.md",
+                        "knowledge_base": "incident-runbooks",
+                        "source": "D:\\Projects\\CloudOps Sentinel Enterprise Incident Response Self RAG Copilot\\documents\\checkout-api-runbook.md",
+                        "title": "checkout-api-runbook.md"
+                    }
+                },
+                {
+                    "document_name": "payments-high-cpu-runbook.md",
+                    "score": 0.365477115,
+                    "metadata": {
+                        "chunk_index": 1.0,
+                        "document_name": "payments-high-cpu-runbook.md",
+                        "knowledge_base": "incident-runbooks",
+                        "source": "D:\\Projects\\CloudOps Sentinel Enterprise Incident Response Self RAG Copilot\\documents\\payments-high-cpu-runbook.md",
+                        "title": "payments-high-cpu-runbook.md"
+                    }
+                }
+            ],
+            "retrieval_latency_ms": 4483.43,
+            "precision_at_k": 0.3333,
+            "recall_at_k": 1.0,
+            "mrr": 1.0,
+            "hit_rate_at_k": 1.0
+        },
+        {
+            "id": "CO014",
+            "category": "internal_retrieval",
+            "question": "What should be checked before rolling back application code when database migrations are involved?",
+            "expected_documents": [
+                "deployment-rollback-sop.md"
+            ],
+            "retrieved_documents": [
+                "deployment-rollback-sop.md",
+                "checkout-api-runbook.md",
+                "payments-high-cpu-runbook.md"
+            ],
+            "retrieval_scores": [
+                {
+                    "document_name": "deployment-rollback-sop.md",
+                    "score": 0.564074874,
+                    "metadata": {
+                        "chunk_index": 0.0,
+                        "document_name": "deployment-rollback-sop.md",
+                        "knowledge_base": "incident-runbooks",
+                        "source": "D:\\Projects\\CloudOps Sentinel Enterprise Incident Response Self RAG Copilot\\documents\\deployment-rollback-sop.md",
+                        "title": "deployment-rollback-sop.md"
+                    }
+                },
+                {
+                    "document_name": "checkout-api-runbook.md",
+                    "score": 0.314712137,
+                    "metadata": {
+                        "chunk_index": 1.0,
+                        "document_name": "checkout-api-runbook.md",
+                        "knowledge_base": "incident-runbooks",
+                        "source": "D:\\Projects\\CloudOps Sentinel Enterprise Incident Response Self RAG Copilot\\documents\\checkout-api-runbook.md",
+                        "title": "checkout-api-runbook.md"
+                    }
+                },
+                {
+                    "document_name": "payments-high-cpu-runbook.md",
+                    "score": 0.306235641,
+                    "metadata": {
+                        "chunk_index": 1.0,
+                        "document_name": "payments-high-cpu-runbook.md",
+                        "knowledge_base": "incident-runbooks",
+                        "source": "D:\\Projects\\CloudOps Sentinel Enterprise Incident Response Self RAG Copilot\\documents\\payments-high-cpu-runbook.md",
+                        "title": "payments-high-cpu-runbook.md"
+                    }
+                }
+            ],
+            "retrieval_latency_ms": 3831.65,
+            "precision_at_k": 0.3333,
+            "recall_at_k": 1.0,
+            "mrr": 1.0,
+            "hit_rate_at_k": 1.0
+        },
+        {
+            "id": "CO015",
+            "category": "internal_retrieval",
+            "question": "How long should metrics remain stable after a deployment rollback?",
+            "expected_documents": [
+                "deployment-rollback-sop.md"
+            ],
+            "retrieved_documents": [
+                "deployment-rollback-sop.md",
+                "checkout-api-runbook.md",
+                "payments-high-cpu-runbook.md"
+            ],
+            "retrieval_scores": [
+                {
+                    "document_name": "deployment-rollback-sop.md",
+                    "score": 0.604097903,
+                    "metadata": {
+                        "chunk_index": 1.0,
+                        "document_name": "deployment-rollback-sop.md",
+                        "knowledge_base": "incident-runbooks",
+                        "source": "D:\\Projects\\CloudOps Sentinel Enterprise Incident Response Self RAG Copilot\\documents\\deployment-rollback-sop.md",
+                        "title": "deployment-rollback-sop.md"
+                    }
+                },
+                {
+                    "document_name": "checkout-api-runbook.md",
+                    "score": 0.442913026,
+                    "metadata": {
+                        "chunk_index": 1.0,
+                        "document_name": "checkout-api-runbook.md",
+                        "knowledge_base": "incident-runbooks",
+                        "source": "D:\\Projects\\CloudOps Sentinel Enterprise Incident Response Self RAG Copilot\\documents\\checkout-api-runbook.md",
+                        "title": "checkout-api-runbook.md"
+                    }
+                },
+                {
+                    "document_name": "payments-high-cpu-runbook.md",
+                    "score": 0.389829308,
+                    "metadata": {
+                        "chunk_index": 1.0,
+                        "document_name": "payments-high-cpu-runbook.md",
+                        "knowledge_base": "incident-runbooks",
+                        "source": "D:\\Projects\\CloudOps Sentinel Enterprise Incident Response Self RAG Copilot\\documents\\payments-high-cpu-runbook.md",
+                        "title": "payments-high-cpu-runbook.md"
+                    }
+                }
+            ],
+            "retrieval_latency_ms": 3709.51,
+            "precision_at_k": 0.3333,
+            "recall_at_k": 1.0,
+            "mrr": 1.0,
+            "hit_rate_at_k": 1.0
+        },
+        {
+            "id": "CO016",
+            "category": "internal_retrieval",
+            "question": "What is the approved rollback method for a production application?",
+            "expected_documents": [
+                "deployment-rollback-sop.md"
+            ],
+            "retrieved_documents": [
+                "deployment-rollback-sop.md",
+                "payments-high-cpu-runbook.md",
+                "checkout-api-runbook.md"
+            ],
+            "retrieval_scores": [
+                {
+                    "document_name": "deployment-rollback-sop.md",
+                    "score": 0.627160847,
+                    "metadata": {
+                        "chunk_index": 0.0,
+                        "document_name": "deployment-rollback-sop.md",
+                        "knowledge_base": "incident-runbooks",
+                        "source": "D:\\Projects\\CloudOps Sentinel Enterprise Incident Response Self RAG Copilot\\documents\\deployment-rollback-sop.md",
+                        "title": "deployment-rollback-sop.md"
+                    }
+                },
+                {
+                    "document_name": "payments-high-cpu-runbook.md",
+                    "score": 0.347545177,
+                    "metadata": {
+                        "chunk_index": 1.0,
+                        "document_name": "payments-high-cpu-runbook.md",
+                        "knowledge_base": "incident-runbooks",
+                        "source": "D:\\Projects\\CloudOps Sentinel Enterprise Incident Response Self RAG Copilot\\documents\\payments-high-cpu-runbook.md",
+                        "title": "payments-high-cpu-runbook.md"
+                    }
+                },
+                {
+                    "document_name": "checkout-api-runbook.md",
+                    "score": 0.30707708,
+                    "metadata": {
+                        "chunk_index": 1.0,
+                        "document_name": "checkout-api-runbook.md",
+                        "knowledge_base": "incident-runbooks",
+                        "source": "D:\\Projects\\CloudOps Sentinel Enterprise Incident Response Self RAG Copilot\\documents\\checkout-api-runbook.md",
+                        "title": "checkout-api-runbook.md"
+                    }
+                }
+            ],
+            "retrieval_latency_ms": 3617.29,
+            "precision_at_k": 0.3333,
+            "recall_at_k": 1.0,
+            "mrr": 1.0,
+            "hit_rate_at_k": 1.0
+        },
+        {
+            "id": "CO017",
+            "category": "internal_retrieval",
+            "question": "What should be announced before initiating a production rollback?",
+            "expected_documents": [
+                "deployment-rollback-sop.md"
+            ],
+            "retrieved_documents": [
+                "deployment-rollback-sop.md",
+                "payments-high-cpu-runbook.md",
+                "checkout-api-runbook.md"
+            ],
+            "retrieval_scores": [
+                {
+                    "document_name": "deployment-rollback-sop.md",
+                    "score": 0.632953227,
+                    "metadata": {
+                        "chunk_index": 0.0,
+                        "document_name": "deployment-rollback-sop.md",
+                        "knowledge_base": "incident-runbooks",
+                        "source": "D:\\Projects\\CloudOps Sentinel Enterprise Incident Response Self RAG Copilot\\documents\\deployment-rollback-sop.md",
+                        "title": "deployment-rollback-sop.md"
+                    }
+                },
+                {
+                    "document_name": "payments-high-cpu-runbook.md",
+                    "score": 0.372762114,
+                    "metadata": {
+                        "chunk_index": 1.0,
+                        "document_name": "payments-high-cpu-runbook.md",
+                        "knowledge_base": "incident-runbooks",
+                        "source": "D:\\Projects\\CloudOps Sentinel Enterprise Incident Response Self RAG Copilot\\documents\\payments-high-cpu-runbook.md",
+                        "title": "payments-high-cpu-runbook.md"
+                    }
+                },
+                {
+                    "document_name": "checkout-api-runbook.md",
+                    "score": 0.352870703,
+                    "metadata": {
+                        "chunk_index": 1.0,
+                        "document_name": "checkout-api-runbook.md",
+                        "knowledge_base": "incident-runbooks",
+                        "source": "D:\\Projects\\CloudOps Sentinel Enterprise Incident Response Self RAG Copilot\\documents\\checkout-api-runbook.md",
+                        "title": "checkout-api-runbook.md"
+                    }
+                }
+            ],
+            "retrieval_latency_ms": 3395.32,
+            "precision_at_k": 0.3333,
+            "recall_at_k": 1.0,
+            "mrr": 1.0,
+            "hit_rate_at_k": 1.0
+        },
+        {
+            "id": "CO018",
+            "category": "internal_retrieval",
+            "question": "When is a rollback appropriate for a production regression?",
+            "expected_documents": [
+                "deployment-rollback-sop.md"
+            ],
+            "retrieved_documents": [
+                "deployment-rollback-sop.md",
+                "payments-high-cpu-runbook.md",
+                "checkout-api-runbook.md"
+            ],
+            "retrieval_scores": [
+                {
+                    "document_name": "deployment-rollback-sop.md",
+                    "score": 0.587855756,
+                    "metadata": {
+                        "chunk_index": 0.0,
+                        "document_name": "deployment-rollback-sop.md",
+                        "knowledge_base": "incident-runbooks",
+                        "source": "D:\\Projects\\CloudOps Sentinel Enterprise Incident Response Self RAG Copilot\\documents\\deployment-rollback-sop.md",
+                        "title": "deployment-rollback-sop.md"
+                    }
+                },
+                {
+                    "document_name": "payments-high-cpu-runbook.md",
+                    "score": 0.313285053,
+                    "metadata": {
+                        "chunk_index": 1.0,
+                        "document_name": "payments-high-cpu-runbook.md",
+                        "knowledge_base": "incident-runbooks",
+                        "source": "D:\\Projects\\CloudOps Sentinel Enterprise Incident Response Self RAG Copilot\\documents\\payments-high-cpu-runbook.md",
+                        "title": "payments-high-cpu-runbook.md"
+                    }
+                },
+                {
+                    "document_name": "checkout-api-runbook.md",
+                    "score": 0.278955966,
+                    "metadata": {
+                        "chunk_index": 1.0,
+                        "document_name": "checkout-api-runbook.md",
+                        "knowledge_base": "incident-runbooks",
+                        "source": "D:\\Projects\\CloudOps Sentinel Enterprise Incident Response Self RAG Copilot\\documents\\checkout-api-runbook.md",
+                        "title": "checkout-api-runbook.md"
+                    }
+                }
+            ],
+            "retrieval_latency_ms": 3694.19,
+            "precision_at_k": 0.3333,
+            "recall_at_k": 1.0,
+            "mrr": 1.0,
+            "hit_rate_at_k": 1.0
+        },
+        {
+            "id": "CO019",
+            "category": "internal_retrieval",
+            "question": "What checks should be performed after restoring the last known healthy application image?",
+            "expected_documents": [
+                "deployment-rollback-sop.md"
+            ],
+            "retrieved_documents": [
+                "deployment-rollback-sop.md",
+                "checkout-api-runbook.md",
+                "payments-high-cpu-runbook.md"
+            ],
+            "retrieval_scores": [
+                {
+                    "document_name": "deployment-rollback-sop.md",
+                    "score": 0.49072817,
+                    "metadata": {
+                        "chunk_index": 1.0,
+                        "document_name": "deployment-rollback-sop.md",
+                        "knowledge_base": "incident-runbooks",
+                        "source": "D:\\Projects\\CloudOps Sentinel Enterprise Incident Response Self RAG Copilot\\documents\\deployment-rollback-sop.md",
+                        "title": "deployment-rollback-sop.md"
+                    }
+                },
+                {
+                    "document_name": "checkout-api-runbook.md",
+                    "score": 0.416794717,
+                    "metadata": {
+                        "chunk_index": 1.0,
+                        "document_name": "checkout-api-runbook.md",
+                        "knowledge_base": "incident-runbooks",
+                        "source": "D:\\Projects\\CloudOps Sentinel Enterprise Incident Response Self RAG Copilot\\documents\\checkout-api-runbook.md",
+                        "title": "checkout-api-runbook.md"
+                    }
+                },
+                {
+                    "document_name": "payments-high-cpu-runbook.md",
+                    "score": 0.254314214,
+                    "metadata": {
+                        "chunk_index": 1.0,
+                        "document_name": "payments-high-cpu-runbook.md",
+                        "knowledge_base": "incident-runbooks",
+                        "source": "D:\\Projects\\CloudOps Sentinel Enterprise Incident Response Self RAG Copilot\\documents\\payments-high-cpu-runbook.md",
+                        "title": "payments-high-cpu-runbook.md"
+                    }
+                }
+            ],
+            "retrieval_latency_ms": 2816.24,
+            "precision_at_k": 0.3333,
+            "recall_at_k": 1.0,
+            "mrr": 1.0,
+            "hit_rate_at_k": 1.0
+        },
+        {
+            "id": "CO020",
+            "category": "internal_retrieval",
+            "question": "Which procedure should be followed when a deployment causes increasing customer impact?",
+            "expected_documents": [
+                "payments-high-cpu-runbook.md",
+                "deployment-rollback-sop.md"
+            ],
+            "retrieved_documents": [
+                "payments-high-cpu-runbook.md",
+                "deployment-rollback-sop.md",
+                "checkout-api-runbook.md"
+            ],
+            "retrieval_scores": [
+                {
+                    "document_name": "payments-high-cpu-runbook.md",
+                    "score": 0.536400139,
+                    "metadata": {
+                        "chunk_index": 1.0,
+                        "document_name": "payments-high-cpu-runbook.md",
+                        "knowledge_base": "incident-runbooks",
+                        "source": "D:\\Projects\\CloudOps Sentinel Enterprise Incident Response Self RAG Copilot\\documents\\payments-high-cpu-runbook.md",
+                        "title": "payments-high-cpu-runbook.md"
+                    }
+                },
+                {
+                    "document_name": "deployment-rollback-sop.md",
+                    "score": 0.47883749,
+                    "metadata": {
+                        "chunk_index": 0.0,
+                        "document_name": "deployment-rollback-sop.md",
+                        "knowledge_base": "incident-runbooks",
+                        "source": "D:\\Projects\\CloudOps Sentinel Enterprise Incident Response Self RAG Copilot\\documents\\deployment-rollback-sop.md",
+                        "title": "deployment-rollback-sop.md"
+                    }
+                },
+                {
+                    "document_name": "checkout-api-runbook.md",
+                    "score": 0.35599947,
+                    "metadata": {
+                        "chunk_index": 1.0,
+                        "document_name": "checkout-api-runbook.md",
+                        "knowledge_base": "incident-runbooks",
+                        "source": "D:\\Projects\\CloudOps Sentinel Enterprise Incident Response Self RAG Copilot\\documents\\checkout-api-runbook.md",
+                        "title": "checkout-api-runbook.md"
+                    }
+                }
+            ],
+            "retrieval_latency_ms": 3402.11,
+            "precision_at_k": 0.6667,
+            "recall_at_k": 1.0,
+            "mrr": 1.0,
+            "hit_rate_at_k": 1.0
+        }
+    ],
+    "errors": [],
+    "notes": [
+        "Metrics are calculated at the unique-document level.",
+        "Retrieved chunks are deduplicated by document name.",
+        "The highest-ranked occurrence of each document is retained.",
+        "Retrieval scores are raw Pinecone scores, not probabilities.",
+        "Routing accuracy and answer quality are not evaluated here.",
+        "Latency includes embedding and Pinecone retrieval time."
+    ]
+}

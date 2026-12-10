@@ -13,3 +13,268 @@ button,textarea,input{font:inherit}.noise{position:fixed;inset:0;pointer-events:
 @media(max-width:760px){body{overflow:auto}.shell{display:block;height:auto}.rail{display:none}.workspace{height:100vh}.topbar{padding:20px 16px 14px}.topbar h1{font-size:23px}.engine-pill{display:none}.metrics{padding:0 16px 12px;grid-template-columns:repeat(2,1fr)}.metrics small{display:none}.console{margin:0 12px 12px}.message-body{max-width:90%}.starters{display:none}}
 
 .session-actions{display:flex;align-items:center;gap:10px}.new-session-btn{border:1px solid var(--line);background:transparent;color:var(--muted);padding:7px 10px;border-radius:8px;font:600 11px 'JetBrains Mono',monospace;cursor:pointer}.new-session-btn:hover{color:var(--text);border-color:var(--accent)}.tag.memory{border-color:rgba(155,126,255,.38);background:rgba(155,126,255,.08)}
+
+
+/* =========================================
+   PERFORMANCE & COST OBSERVABILITY
+========================================= */
+
+.telemetry-card {
+  margin-top: 18px;
+  padding: 18px;
+  border: 1px solid rgba(117, 144, 180, 0.2);
+  border-radius: 14px;
+  background: rgba(12, 22, 38, 0.72);
+}
+
+.telemetry-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+  color: #a9bdd8;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.3px;
+}
+
+.telemetry-live {
+  color: #58d6a0;
+  font-size: 9px;
+  letter-spacing: 1px;
+}
+
+.telemetry-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.telemetry-item {
+  min-width: 0;
+  padding: 13px;
+  border: 1px solid rgba(117, 144, 180, 0.14);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.025);
+}
+
+.telemetry-item small {
+  display: block;
+  margin-bottom: 9px;
+  color: #8297b3;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.8px;
+}
+
+.telemetry-item strong {
+  display: block;
+  color: #e5edf8;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 17px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 650px) {
+  .telemetry-card {
+    padding: 13px;
+  }
+
+  .telemetry-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .telemetry-item strong {
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 380px) {
+  .telemetry-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+
+/* =========================================
+   AUDIT TRAIL DASHBOARD
+========================================= */
+
+.audit-view {
+  flex: 1;
+  min-height: 0;
+  margin: 0 38px 30px;
+  overflow-y: auto;
+  scrollbar-color: #34413f transparent;
+}
+
+.audit-view[hidden] {
+  display: none;
+}
+
+.audit-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 20px;
+  margin-bottom: 22px;
+}
+
+.audit-header h2 {
+  margin: 8px 0 5px;
+  font-size: 24px;
+}
+
+.audit-header p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.audit-metrics {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 9px;
+  margin-bottom: 18px;
+}
+
+.audit-metrics article {
+  min-width: 0;
+  padding: 15px;
+  border: 1px solid var(--line);
+  background: #0d1212;
+  border-radius: 9px;
+}
+
+.audit-metrics small {
+  display: block;
+  color: var(--muted);
+  font-size: 9px;
+  letter-spacing: .08em;
+  margin-bottom: 10px;
+}
+
+.audit-metrics strong {
+  display: block;
+  color: var(--lime);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 21px;
+  overflow-wrap: anywhere;
+}
+
+.audit-table-panel {
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  background: rgba(13, 18, 18, .9);
+  overflow: hidden;
+}
+
+.audit-table-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+  border-bottom: 1px solid var(--line);
+}
+
+.audit-table-heading h3 {
+  margin: 0 0 5px;
+  font-size: 13px;
+}
+
+.audit-table-heading small,
+#auditStatus {
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.audit-table-scroll {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.audit-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.audit-table th {
+  padding: 12px 14px;
+  color: var(--lime);
+  background: #111817;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 9px;
+  letter-spacing: .07em;
+}
+
+.audit-table td {
+  padding: 13px 14px;
+  border-top: 1px solid #202b28;
+  color: #bdcbc7;
+  font-size: 11px;
+}
+
+.audit-table tbody tr:hover {
+  background: rgba(255, 255, 255, .025);
+}
+
+.audit-question {
+  max-width: 280px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.audit-status {
+  display: inline-block;
+  padding: 4px 7px;
+  border-radius: 5px;
+  font-size: 9px;
+  font-weight: 700;
+}
+
+.audit-status.success {
+  color: var(--lime);
+  background: rgba(185, 255, 85, .08);
+}
+
+.audit-status.failed {
+  color: var(--danger);
+  background: rgba(255, 125, 125, .09);
+}
+
+.audit-empty {
+  padding: 28px !important;
+  text-align: center;
+  color: var(--muted) !important;
+}
+
+@media (max-width: 980px) {
+  .audit-view {
+    margin-left: 24px;
+    margin-right: 24px;
+  }
+
+  .audit-metrics {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .audit-view {
+    margin: 0 12px 20px;
+  }
+
+  .audit-header {
+    align-items: center;
+  }
+
+  .audit-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

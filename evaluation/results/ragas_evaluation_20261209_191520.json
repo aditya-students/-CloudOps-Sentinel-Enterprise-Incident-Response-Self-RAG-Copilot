@@ -1,0 +1,83 @@
+{
+  "project": "CloudOps Sentinel",
+  "evaluation_type": "RAGAS",
+  "dataset_name": "CloudOps Sentinel Evaluation Dataset",
+  "dataset_version": "1.1",
+  "model": "openai/gpt-oss-120b",
+  "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+  "generated_at": "2026-12-09T19:15:20.753038+00:00",
+  "summary": {
+    "total_cases": 1,
+    "completed_cases": 1,
+    "failed_cases": 0,
+    "metrics": {
+      "faithfulness": {
+        "average": 0.4,
+        "successful_evaluations": 1,
+        "failed_evaluations": 0
+      },
+      "answer_relevancy": {
+        "average": 0.7496,
+        "successful_evaluations": 1,
+        "failed_evaluations": 0
+      },
+      "context_precision": {
+        "average": 1.0,
+        "successful_evaluations": 1,
+        "failed_evaluations": 0
+      },
+      "context_recall": {
+        "average": 1.0,
+        "successful_evaluations": 1,
+        "failed_evaluations": 0
+      }
+    },
+    "average_latency_seconds": 185.496
+  },
+  "results": [
+    {
+      "id": "CO001",
+      "question": "Our checkout API started returning 502 errors immediately after deployment. What should the on-call engineer investigate first?",
+      "status": "completed",
+      "route": "Private Runbooks",
+      "used_web_search": false,
+      "support_status": "partially_supported",
+      "answer": "The on‑call engineer should **first compare the time the 502 errors started with the timestamp of the most recent checkout‑api deployment**.  \n\n- The Checkout API production runbook lists “Compare the incident start time with the latest deployment timestamp” as the first check when 502 responses appear immediately after a release【INTERNAL 2†L1-L2】.  \n- That same runbook highlights this step as the primary indicator that the new release may have introduced the failure【INTERNAL 1†L13-L15】.  \n\nIf the two timestamps line up, the engineer proceeds with the subsequent items in the runbook (examining the Kubernetes deployment, pod status, readiness‑probe failures, logs, environment variables, etc.). If they do not line up, the incident is likely unrelated to the deployment and a different investigation path should be followed.",
+      "scores": {
+        "faithfulness": 0.4,
+        "answer_relevancy": 0.7495862652287492,
+        "context_precision": 0.999999999975,
+        "context_recall": 1.0
+      },
+      "metric_errors": {},
+      "context_counts": {
+        "answer_contexts": 5,
+        "retrieval_contexts": 5
+      },
+      "latency_seconds": 185.496,
+      "sources": [
+        {
+          "type": "internal",
+          "title": "checkout-api-runbook.md",
+          "source": "D:\\Projects\\CloudOps Sentinel Enterprise Incident Response Self RAG Copilot\\documents\\checkout-api-runbook.md",
+          "url": null,
+          "page": null
+        },
+        {
+          "type": "internal",
+          "title": "payments-high-cpu-runbook.md",
+          "source": "D:\\Projects\\CloudOps Sentinel Enterprise Incident Response Self RAG Copilot\\documents\\payments-high-cpu-runbook.md",
+          "url": null,
+          "page": null
+        },
+        {
+          "type": "internal",
+          "title": "deployment-rollback-sop.md",
+          "source": "D:\\Projects\\CloudOps Sentinel Enterprise Incident Response Self RAG Copilot\\documents\\deployment-rollback-sop.md",
+          "url": null,
+          "page": null
+        }
+      ]
+    }
+  ]
+}

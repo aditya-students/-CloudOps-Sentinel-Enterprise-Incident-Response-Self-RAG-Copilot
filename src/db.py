@@ -1,11 +1,29 @@
+
 import json
 import sqlite3
 from datetime import datetime, timezone
+
 from src.config import get_settings
+
+
+TELEMETRY_COLUMNS = {
+    "total_latency_ms": "REAL",
+    "retrieval_latency_ms": "REAL",
+    "llm_latency_ms": "REAL",
+    "prompt_tokens": "INTEGER",
+    "completion_tokens": "INTEGER",
+    "total_tokens": "INTEGER",
+    "estimated_cost_usd": "REAL",
+    "request_status": "TEXT DEFAULT 'success'",
+    "http_status": "INTEGER",
+    "error_category": "TEXT",
+}
+
 
 def init_db() -> None:
     path = get_settings().database_file
     path.parent.mkdir(parents=True, exist_ok=True)
+
     with sqlite3.connect(path) as conn:
         conn.execute("""
         CREATE TABLE IF NOT EXISTS rag_audit (
@@ -21,15 +39,38 @@ def init_db() -> None:
             sources_json TEXT
         )
         """)
+
+        existing_columns = {
+            row[1]
+            for row in conn.execute("PRAGMA table_info(rag_audit)")
+        }
+
+        for column, data_type in TELEMETRY_COLUMNS.items():
+            if column not in existing_columns:
+                conn.execute(
+                    f"ALTER TABLE rag_audit ADD COLUMN {column} {data_type}"
+                )
+
         conn.commit()
-        
+
+
 def save_audit(question: str, result: dict) -> None:
     path = get_settings().database_file
+    telemetry = result.get("telemetry") or {}
+
     with sqlite3.connect(path) as conn:
         conn.execute(
-            """INSERT INTO rag_audit
-            (created_at, question, answer, route, used_web, support_status, usefulness, trace_json, sources_json)
-            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)""",
+            """
+            INSERT INTO rag_audit (
+                created_at, question, answer, route, used_web,
+                support_status, usefulness, trace_json, sources_json,
+                total_latency_ms, retrieval_latency_ms, llm_latency_ms,
+                prompt_tokens, completion_tokens, total_tokens,
+                estimated_cost_usd, request_status, http_status,
+                error_category
+            )
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+            """,
             (
                 datetime.now(timezone.utc).isoformat(),
                 question,
@@ -40,16 +81,28 @@ def save_audit(question: str, result: dict) -> None:
                 result.get("usefulness", ""),
                 json.dumps(result.get("trace", []), ensure_ascii=False),
                 json.dumps(result.get("sources", []), ensure_ascii=False),
+                telemetry.get("total_latency_ms"),
+                telemetry.get("retrieval_latency_ms"),
+                telemetry.get("llm_latency_ms"),
+                telemetry.get("prompt_tokens"),
+                telemetry.get("completion_tokens"),
+                telemetry.get("total_tokens"),
+                telemetry.get("estimated_cost_usd"),
+                result.get("request_status", "success"),
+                result.get("http_status"),
+                result.get("error_category"),
             ),
         )
         conn.commit()
 
-
 def latest_audits(limit: int = 25):
     path = get_settings().database_file
+
     with sqlite3.connect(path) as conn:
         conn.row_factory = sqlite3.Row
         rows = conn.execute(
-            "SELECT * FROM rag_audit ORDER BY id DESC LIMIT ?", (limit,)
+            "SELECT * FROM rag_audit ORDER BY id DESC LIMIT ?",
+            (limit,),
         ).fetchall()
-    return [dict(r) for r in rows]
+
+    return [dict(row) for row in rows]
