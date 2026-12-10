@@ -9,10 +9,10 @@ The system implements a Self-RAG workflow that retrieves internal operational kn
 ## Application Screenshots
 
 ### Incident Response Copilot
-![CloudOps Sentinel Dashboard](./image1.png)
+![CloudOps Sentinel Dashboard](./Screen1.png)
 
 ### Application Interface
-![CloudOps Sentinel Interface](./image2.png)
+![CloudOps Sentinel Interface](./Screen2.png)
 
 V2 extends the original application with a retrieval evaluation framework, RAGAS evaluation, LangSmith tracing, performance telemetry, failure monitoring, an audit dashboard and Docker deployment.
 
