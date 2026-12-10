@@ -4,7 +4,9 @@ An enterprise-style AI incident response copilot built with **LangGraph, FastAPI
 
 The system implements a Self-RAG workflow that retrieves internal operational knowledge first, evaluates retrieved evidence, rewrites weak queries when needed, and uses external web search as a controlled fallback.
 
-![CloudOps Sentinel Architecture](./CloudOps%20Sentinel%20Architecture%20Flowchart.png)
+## 🏗️ Architecture
+
+![CloudOps Sentinel Architecture Flowchart](./CloudOps%20Sentinel%20Architecture%20Flowchart.png)
 
 ## Application Screenshots
 
